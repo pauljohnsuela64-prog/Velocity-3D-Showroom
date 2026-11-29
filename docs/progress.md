@@ -8,8 +8,9 @@
 | 2026-11-27 | 3 · 3D rendering engine | Complete | PR #4 merged at `8abca87`. Clean main matched origin/main. |
 | 2026-11-28 | 4 · Cinematic hero | Complete | PR #5 merged at `d5485fe` and CI run 46108466687 passed. |
 | 2026-11-28 | 5 · Scroll-driven experience | Complete | PR #6 merged at `98055cd` and CI run 46137168212 passed. |
-| 2026-11-28 | 6 · Interactive showroom | In progress | Local branch `feat/phase-6-showroom`. |
-| — | 7–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-11-28 | 6 · Interactive showroom | Complete | PR #7 merged at `bf82827`, CI run 46231824726 passed, and the PR records eight passed manual checks. |
+| 2026-11-29 | 7 · Vehicle configurator | In progress | Local implementation and acceptance. |
+| — | 8–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -99,3 +100,13 @@ Three focused tests now cover keyboard rotation and presets, bounded zoom and re
 
 Manual retest pending: with reduced motion enabled on desktop, enter inspection, rotate once, reset, then drag horizontally across the vehicle. Verify rotation and inspect a performance trace for idle drawing after release. Check the wheel and lamp, both zoom limits, keyboard Home and Escape. On a phone, verify horizontal orbit and vertical page scroll. The hosted result for this local fix requires human publication.
 Final local verification passed lint, strict TypeScript, all five unit tests, the production build, all 20 browser tests with two workers (45.3 seconds), and the whitespace check.
+
+## Phase 7 handoff
+
+PR #7 merged at bf82827 and CI run 46231824726 passed. The PR records eight passed manual checks for Phase 6. Clean main matched freshly fetched origin/main before the configurator branch was created.
+
+The configurator supports three primary body colors and two finishes. Seven CarConcept meshes share the primary physical paint material. The darker secondary paint, glass, lighting, wheels and cabin keep their source materials. The single working copy is reused across selections and disposed on teardown. Reset restores the original material object and factory finish. The configuration is local to the page session. When WebGL or the model is unavailable the factory still remains labeled, and visitors can continue using the summary.
+
+Lint, strict TypeScript, seven unit tests, the production build, all 23 Playwright tests with two workers, and the whitespace check passed. Browser verification sampled the WebGL drawing buffer to distinguish paint and roughness changes at a fixed view and verify exact restoration after reset. Invalid IDs, isolation, cleanup, fallback, keyboard navigation, layout and idle drawing were checked. Independent code and visual review covered the material mapping, the 1440 px blue/satin layout and the 320 px fallback. Review prompted a correction to the phase table and use of the drawing buffer for reset verification.
+
+On Windows Chromium with SwiftShader, a 735 by 551 buffer settled in 5.107 s including a 48 ms local model request and 1.698 s reveal. After a paint change the idle test counted zero additional indexed draws in 500 ms. The GLB remains 6,754,016 bytes and the lazy studio bundle is 236.40 kB gzipped. The build retains the existing minified chunk advisory. Physical GPU timing and human acceptance are pending. See the [Phase 7 manual checklist](testing.md#phase-7-manual-acceptance).

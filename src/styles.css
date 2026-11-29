@@ -217,3 +217,23 @@
 .studio-canvas:focus-visible { outline-offset: -4px; }
 
 .vehicle-hotspot::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #202121; border: 1px solid currentColor; z-index: -1; }
+
+.configurator { min-width: 0; padding-block: 2rem; border-top: 1px solid var(--rule); }
+.configurator h2 { font-size: clamp(1.6rem, 3vw, 2.75rem); letter-spacing: -.04em; }
+.configurator fieldset { min-width: 0; margin-top: 1.4rem; }
+.configurator legend { color: var(--color-muted); font-size: .875rem; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.options label { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--color-control); cursor: pointer; }
+.options input { accent-color: var(--color-champagne); }
+.options label:has(:checked) { border-color: var(--color-champagne); background: var(--color-graphite); }
+.options i { width: 1rem; height: 1rem; border-radius: 50%; border: 1px solid var(--color-muted); }
+.configuration-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
+.configuration-summary button { min-height: 44px; text-decoration: underline; color: var(--color-champagne); cursor: pointer; }
+@media (min-width: 64rem) {
+  .configurator { grid-column: 1; grid-row: 2; }
+  .story-stage { grid-row: 1 / span 3; }
+  .hero .studio { grid-row: 3; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 63.999rem) {
+  .configurator :is(input,button) { scroll-margin-top: calc(var(--stage-mobile-height) + 7rem); }
+}

@@ -16,9 +16,9 @@ const messages = {
   loading: 'Loading the 3D vehicle…',
   revealing: 'Revealing the vehicle.',
   ready: '3D vehicle ready.',
-  unsupported: 'WebGL is unavailable. Showing the studio image.',
-  error: 'The 3D vehicle could not load. Showing the studio image.',
-  lost: 'The graphics connection was interrupted. Showing the studio image.',
+  unsupported: 'WebGL is unavailable. The studio image shows factory paint only.',
+  error: 'The 3D vehicle could not load. The studio image shows factory paint only.',
+  lost: 'The graphics connection was interrupted. The studio image shows factory paint only.',
 }
 
 export type StageState = keyof typeof messages

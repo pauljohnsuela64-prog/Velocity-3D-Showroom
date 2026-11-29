@@ -26,3 +26,9 @@ The detail shots use world-space bounds from the local CarConcept. The wheel use
 ## Visitor camera
 
 The stage sends camera commands through a local subscription. The renderer grants inspection ownership after the vehicle has drawn. Entering settles the elapsed-time reveal and opens the overview. Story progress changes, anchor navigation or Exit inspection release the pointer and reapply the current story pose. Horizontal pointer movement changes the azimuth. Native vertical panning and browser pinch zoom remain available. Zoom commands change the perspective projection within 0.8 to 1.8 times normal magnification. Each accepted command invalidates the existing demand canvas. Wheel and headlamp markers project model-space geometry into the stage after framing the camera.
+
+## Exterior configuration
+
+The typed option tables in `src/configuration.ts` supply the labels, swatches and finish values. Zustand keeps the two selected IDs for the current page session. Actions validate IDs and ignore redundant selections. React reads the summary and checked radios from this store. After loading the model, the renderer reads the latest selection, subscribes directly and requests a frame when either ID changes.
+
+CarConcept's seven primary body meshes share `Paint 1 Carmine`. The working material is one reusable clone. The factory selection restores the imported material object, including its original linear color. Satin raises base roughness from 0.24 to 0.55 and clearcoat roughness from 0.14 to 0.48. Metallic and clearcoat intensity stay at their imported values. Cleanup unsubscribes, restores the original references and disposes the clone before normal model disposal.
