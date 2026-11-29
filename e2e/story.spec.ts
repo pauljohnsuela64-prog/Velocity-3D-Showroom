@@ -121,7 +121,7 @@ test('a deferred model opens at the requested chapter without replaying the hero
   await expect.poll(() => readView(page)).toBe(lamp)
 })
 
-test('visitor camera rotates, zooms within bounds, selects details and resets without idle draws', async ({ page }, testInfo) => {
+async function openVisitorCamera(page: Page) {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await observeCamera(page)
@@ -131,6 +131,11 @@ test('visitor camera rotates, zooms within bounds, selects details and resets wi
   const canvas = page.locator('.studio-canvas')
   await expect.poll(() => readView(page)).toBeTruthy()
   const original = await readView(page)
+  return { button, canvas, original }
+}
+
+test('visitor camera rotates a full turn and frames five inspection presets', async ({ page }) => {
+  const { button, canvas, original } = await openVisitorCamera(page)
   await canvas.press('ArrowRight')
   await expect.poll(() => readView(page)).not.toBe(original)
   await button('Rotate right').evaluate((element: HTMLButtonElement) => {
@@ -150,7 +155,13 @@ test('visitor camera rotates, zooms within bounds, selects details and resets wi
   expect(poses.size).toBe(5)
   await canvas.press('Home')
   await expect.poll(() => readView(page)).toBe(original)
+})
+
+test('visitor camera clamps zoom and reset restores the original projection', async ({ page }) => {
+  const { button, original } = await openVisitorCamera(page)
   const readZoom = () => page.evaluate(() => window.storyZoom)
+  const initialZoom = await readZoom()
+  expect(initialZoom).toBeDefined()
   for (const name of ['Zoom in', 'Zoom out']) {
     const before = await readZoom()
     // Burst input exercises the same native button handler used by individual clicks.
@@ -165,9 +176,21 @@ test('visitor camera rotates, zooms within bounds, selects details and resets wi
   }
   await button('Reset view').click()
   await expect.poll(() => readView(page)).toBe(original)
+  await expect.poll(readZoom).toBe(initialZoom)
+})
+
+test('visitor camera accepts a mouse drag after reset and rests after drawing', async ({ page }, testInfo) => {
+  const { button, canvas, original } = await openVisitorCamera(page)
+  await canvas.press('ArrowRight')
+  await expect.poll(() => readView(page)).not.toBe(original)
+  await button('Reset view').click()
+  await expect.poll(() => readView(page)).toBe(original)
+  await expect(page.locator('.studio-stage')).toHaveAttribute('data-inspecting', 'true')
   const box = await canvas.boundingBox()
   if (!box) throw new Error('Missing visitor canvas')
   const from = { x: box.x + box.width * 0.45, y: box.y + box.height * 0.5 }
+  expect(await page.evaluate(point => document.elementFromPoint(point.x, point.y) ===
+    document.querySelector('.studio-canvas canvas'), from)).toBe(true)
   const drawsBeforeDrag = await page.evaluate(() => window.storyDraws)
   await page.mouse.move(from.x, from.y)
   await page.mouse.down()
