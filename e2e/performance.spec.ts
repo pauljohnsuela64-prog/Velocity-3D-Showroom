@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 declare global {
   interface Window { delayNextOrbitDraw?: boolean }
@@ -47,7 +47,7 @@ test('active orbit benchmark returns to zero idle draws', async ({ page }, info)
   expect(result.idle).toBe(0)
 })
 
-test('slow active frames reduce the buffer and manual High overrides adaptation', async ({ page }) => {
+async function openConstrainedOrbit(page: Page) {
   await page.addInitScript(() => {
     const gl = WebGL2RenderingContext.prototype
     const original = gl.drawElements
@@ -73,7 +73,21 @@ test('slow active frames reduce the buffer and manual High overrides adaptation'
       await new Promise(resolve => requestAnimationFrame(resolve))
     }
   })
+  return { quality, width, high, orbit }
+}
+
+test('slow active frames reduce the automatic drawing buffer', async ({ page }) => {
+  const { quality, width, high, orbit } = await openConstrainedOrbit(page)
   await orbit()
+  await expect.poll(width).toBeLessThan(high)
+  await expect(quality).toHaveValue('auto')
+})
+
+test('manual High restores the full buffer and holds during slow active frames', async ({ page }) => {
+  const { quality, width, high, orbit } = await openConstrainedOrbit(page)
+  // Start Auto at a known lower level without replaying the downgrade scenario.
+  await quality.selectOption('balanced')
+  await quality.selectOption('auto')
   await expect.poll(width).toBeLessThan(high)
   await quality.selectOption('high')
   await orbit()
