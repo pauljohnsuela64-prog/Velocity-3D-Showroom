@@ -203,3 +203,17 @@
   .story-stage .studio-stage { max-height: 76svh; }
   .hero-copy { min-height: max(72svh, 28rem); }
 }
+
+.stage-caption { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; }
+.stage-caption .stage-credit { margin-left: auto; }
+.inspect-toggle, .reset-view, .camera-controls :is(button,select), .vehicle-hotspot {
+  color: var(--color-champagne, #decba5); background: #202121; border: 1px solid #776f60;
+  padding: .35rem .6rem; min-height: 44px; cursor: pointer; font: inherit;
+}
+.camera-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; width: 100%; }
+.camera-controls button { min-width: 44px; }
+.vehicle-hotspot { position: absolute; left: var(--hotspot-x); top: var(--hotspot-y); transform: translate(-50%, -50%); border-radius: 50%; height: 44px; width: 44px; padding: 0; background: transparent; border: 0; isolation: isolate; }
+.studio-stage:not([data-inspecting="true"]) .vehicle-hotspot, .vehicle-hotspot[hidden] { display: none; }
+.studio-canvas:focus-visible { outline-offset: -4px; }
+
+.vehicle-hotspot::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #202121; border: 1px solid currentColor; z-index: -1; }

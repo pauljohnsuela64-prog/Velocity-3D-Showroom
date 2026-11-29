@@ -2,7 +2,7 @@
 
 VELOCITY is a cinematic 3D automotive showroom. Visitors will explore a vehicle under studio lighting, configure its appearance, and frame a photograph.
 
-**Current phase · 5 — Scroll-driven experience.** Scroll through the CarConcept studio study to move from the whole vehicle to its front wheel and headlamp. The page offers a static reading experience with reduced motion and a local vehicle still when WebGL is unavailable.
+**Current phase · 6 — Interactive showroom.** Follow the scroll story or enter the showroom controls to rotate CarConcept, adjust zoom and inspect its front wheel and headlamp. A local still is available if WebGL is unavailable.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 5 checklist](docs/testing.md#phase-5-manual-acceptance).
+Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 6 checklist](docs/testing.md#phase-6-manual-acceptance).
 
 | To understand | Read |
 | --- | --- |
