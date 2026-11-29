@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import type { StoryProgress } from './storyProgress'
+import { useStore } from 'zustand'
+import { createGraphics } from './graphics'
 import { createVisitorControls, type VisitorCommand } from './visitorControls'
 
 const shortcuts: Partial<Record<string, VisitorCommand>> = {
@@ -26,6 +28,8 @@ export type StageState = keyof typeof messages
 export default function VehicleStage({ story }: { story?: StoryProgress }) {
   const [skip] = useState(() => new AbortController())
   const [visitor] = useState(createVisitorControls)
+  const [graphics] = useState(createGraphics)
+  const quality = useStore(graphics.store)
   const inspecting = useSyncExternalStore(visitor.onActive, visitor.isActive)
   const helpId = useId()
   const figure = useRef<HTMLElement>(null)
@@ -65,7 +69,7 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
     const start = async () => {
       try {
         const { mountStudio } = await import('./studio')
-        if (!lifecycle.signal.aborted) await mountStudio(host, lifecycle.signal, report, skip.signal, story, visitor)
+        if (!lifecycle.signal.aborted) await mountStudio(host, lifecycle.signal, report, skip.signal, story, visitor, graphics)
       } catch {
         if (!lifecycle.signal.aborted) setState('error')
       }
@@ -86,7 +90,7 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
       observer?.disconnect()
       lifecycle.abort()
     }
-  }, [skip, report, story, visitor])
+  }, [skip, report, story, visitor, graphics])
 
   return (
     <figure ref={figure} onKeyDown={event => {
@@ -134,6 +138,12 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
             onClick={() => visitor.send(inspecting ? 'exit' : 'enter')}>{inspecting ? 'Exit inspection' : 'Inspect vehicle'}</button>}
         {inspecting && <button type="button" className="reset-view" onClick={() => visitor.send('reset')}>Reset view</button>}
         <a className="stage-credit" ref={credits} href="/models/CREDITS.txt">Vehicle credits</a>
+        {state === 'ready' && <label className="graphics-quality">Graphics quality
+          <select value={quality.mode} onChange={event => graphics.select(event.target.value)}>
+            <option value="auto">Auto ({quality.level})</option>
+            <option value="economy">Economy</option><option value="balanced">Balanced</option><option value="high">High</option>
+          </select>
+        </label>}
         {inspecting && <span id={helpId} className="sr-only">Drag horizontally or use the left and right arrow keys to rotate.
           Use plus and minus to zoom, Home to reset, or Escape to exit. Scroll to continue the studio story.</span>}
       </figcaption>

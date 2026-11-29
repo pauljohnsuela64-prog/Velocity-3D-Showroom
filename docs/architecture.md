@@ -32,3 +32,15 @@ The stage sends camera commands through a local subscription. The renderer grant
 The typed option tables in `src/configuration.ts` supply the labels, swatches and finish values. Zustand keeps the two selected IDs for the current page session. Actions validate IDs and ignore redundant selections. React reads the summary and checked radios from this store. After loading the model, the renderer reads the latest selection, subscribes directly and requests a frame when either ID changes.
 
 CarConcept's seven primary body meshes share `Paint 1 Carmine`. The working material is one reusable clone. The factory selection restores the imported material object, including its original linear color. Satin raises base roughness from 0.24 to 0.55 and clearcoat roughness from 0.14 to 0.48. Metallic and clearcoat intensity stay at their imported values. Cleanup unsubscribes, restores the original references and disposes the clone before normal model disposal.
+
+## Adaptive graphics
+
+Each stage owns its quality preference. Auto starts at High. A hero, story or inspection update can mark a frame for sampling. The sample spans scene submission to the next browser animation callback; this includes browser scheduling and is not a hardware GPU timer. The callback does not request another scene draw. Four consecutive samples above 42 ms lower quality one step. Eighteen below 21 ms raise it one step. A transition starts a three-second cooldown. Intermediate samples break the corresponding streak. Manual settings bypass sampling; returning to Auto starts from the selected level.
+
+| Profile | Drawing ratio | Directional shadow |
+| --- | --- | --- |
+| High | Device DPR, capped at 1.5 | 1024 square |
+| Balanced | 85% of device DPR, capped at 1.25 | 512 square |
+| Economy | 65% of device DPR, capped at 1 | 256 square |
+
+The static car and light share a cached shadow map. A shadow resize disposes its old target and requests a fresh shadow pass. Future geometry or light changes must mark the shadow dirty. A hidden document suspends the scene loop, drops pending timing samples and restores demand rendering on return. Camera and paint remain in their existing owners.
