@@ -13,6 +13,7 @@ import type { StoryProgress } from './storyProgress'
 import type { VisitorControls } from './visitorControls'
 import { bindOrbit, VisitorCamera } from './visitorCamera'
 import { bindBodyPaint } from './bodyPaint'
+import { createGraphics, profiles } from './graphics'
 
 extend({ DirectionalLight, Mesh, MeshStandardMaterial, PlaneGeometry })
 
@@ -88,7 +89,7 @@ function storyShots(model: Object3D, bounds: Box3) {
   ] as const
 }
 
-export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, report: (state: StageState) => void, skip?: AbortSignal, story?: StoryProgress, controls?: VisitorControls) {
+export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, report: (state: StageState) => void, skip?: AbortSignal, story?: StoryProgress, controls?: VisitorControls, graphics = createGraphics()) {
   const canvas = document.createElement('canvas')
   canvas.setAttribute('role', 'img')
   canvas.setAttribute('aria-label', 'Three-quarter studio view of the vehicle')
@@ -110,6 +111,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
   let unsubscribeStory: (() => void) | undefined
   let unsubscribeVisitor: (() => void) | undefined
   let releasePaint: (() => void) | undefined
+  let releaseGraphics: (() => void) | undefined
+  let probe = 0
   const stop = () => {
     if (session.signal.aborted) return
     session.abort()
@@ -118,6 +121,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     unsubscribeStory?.()
     unsubscribeVisitor?.()
     releasePaint?.()
+    releaseGraphics?.()
+    cancelAnimationFrame(probe)
     controls?.setActive(false)
     reveal?.kill()
     observer?.disconnect()
@@ -218,9 +223,22 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     await root.configure({ gl, scene, camera, size, shadows: true, frameloop: 'demand', dpr: [1, 1.5] })
     if (session.signal.aborted) return
     let presented = false
+    let light: DirectionalLight | null = null
+    let activeFrame = false
+    scene.onBeforeRender = () => {
+      if (!activeFrame) return
+      activeFrame = false
+      if (probe || document.hidden || graphics.store.getState().mode !== 'auto') return
+      const start = performance.now()
+      probe = requestAnimationFrame(() => {
+        probe = 0
+        if (!document.hidden && !session.signal.aborted) graphics.sample(performance.now() - start, performance.now())
+      })
+    }
     const store = root.render(<>
       <Environment map={environment.texture} environmentIntensity={scene.environmentIntensity} />
-      <directionalLight position={[3, 6, 2]} intensity={2.4} color="#fff2d9" castShadow
+      <directionalLight ref={node => { light = node }} position={[3, 6, 2]} intensity={2.4} color="#fff2d9" castShadow
+        shadow-autoUpdate={false} shadow-needsUpdate={true}
         shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-normalBias={0.015} />
       <primitive object={model} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, bounds.min.y - 0.003, 0]} receiveShadow
@@ -232,6 +250,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
               reveal = gsap.to(motion, {
                 progress: 1, duration: 1.45, ease: 'power2.inOut', paused: true,
                 onUpdate: () => {
+                  activeFrame = true
                   compose()
                   store.getState().invalidate()
                 },
@@ -263,6 +282,28 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       </mesh>
     </>)
     releasePaint = bindBodyPaint(model, () => store.getState().invalidate())
+    const applyQuality = () => {
+      const profile = profiles[graphics.store.getState().level]
+      const state = store.getState()
+      const dpr = Math.min(profile.cap, window.devicePixelRatio * profile.scale)
+      if (state.viewport.dpr !== dpr) state.setDpr(dpr)
+      if (light && light.shadow.mapSize.x !== profile.shadow) {
+        light.shadow.dispose()
+        light.shadow.map = null
+        light.shadow.mapPass = null
+        light.shadow.mapSize.setScalar(profile.shadow)
+        light.shadow.needsUpdate = true
+        state.invalidate()
+      }
+    }
+    releaseGraphics = graphics.store.subscribe((next, previous) => {
+      if (next.mode !== previous.mode) {
+        cancelAnimationFrame(probe)
+        probe = 0
+      }
+      applyQuality()
+    })
+    applyQuality()
     const settle = () => {
       if (reveal ? reveal.progress() === 1 : motion.progress === 1) return
       reveal?.progress(1)
@@ -271,6 +312,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       store.getState().invalidate()
     }
     const renderVisitor = () => {
+      activeFrame = true
       compose()
       store.getState().invalidate()
     }
@@ -309,6 +351,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       // Settle the elapsed-time reveal before scroll takes permanent camera ownership.
       settle()
       position = next
+      activeFrame = true
       if (visitor) {
         releaseVisitor()
         return
@@ -320,13 +363,24 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     window.addEventListener('hashchange', releaseVisitor, options)
     preference.addEventListener('change', () => { settle(); seek() }, options)
     skip?.addEventListener('abort', settle, options)
-    document.addEventListener('visibilitychange', settle, options)
+    const visibility = () => {
+      cancelAnimationFrame(probe)
+      probe = 0
+      activeFrame = false
+      graphics.clear()
+      store.getState().setFrameloop(document.hidden ? 'never' : 'demand')
+      if (document.hidden) settle()
+      else store.getState().invalidate()
+    }
+    document.addEventListener('visibilitychange', visibility, options)
+    if (document.hidden) visibility()
     if (skip?.aborted || preference.matches || document.hidden) settle()
     unsubscribeStory = story?.subscribe(seek)
     seek()
     observer = new ResizeObserver(() => {
       const { width, height } = host.getBoundingClientRect()
       if (width && height) {
+        applyQuality()
         store.getState().setSize(width, height)
         aspect = width / height
         compose()

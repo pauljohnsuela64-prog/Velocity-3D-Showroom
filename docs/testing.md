@@ -78,3 +78,12 @@ For each phase, an independent reviewer checks the actual diff and acceptance ev
 4. At 320 px and desktop widths, use Tab, arrow keys and Space. Check focus, wrapping, the selected indicator and access to every control. Repeat with reduced motion.
 5. Delay the GLB and choose a finish before it loads. Confirm the first settled car reflects the selection. Block the model or simulate context loss and repeat. The status should identify the factory still while the summary remains editable.
 6. Inspect a performance trace after changing paint. Once the frame is drawn and other motion has settled, check that rendering returns to idle. Record device, browser, viewport and acceptance decision in progress.
+
+## Phase 8 manual acceptance
+
+1. Preview the production build. Open Graphics quality using the keyboard. Compare Economy, Balanced and High on the same car view. Check edge detail, ground shadow, visible focus and the selected option.
+2. Choose a paint and finish, enter inspection and rotate. Change quality, then resize or rotate the screen. Check that paint, zoom and the inspected part are preserved.
+3. Select Auto. Rotate continuously on a constrained device or under browser throttling. Observe the reported level. Confirm manual High or Economy stays selected during the same interaction.
+4. Stop moving and record a performance trace. Switch tabs during the reveal or inspection, return, and check that the viewer settles and responds again.
+5. At 320 px follow both chapter links. Check that headings and keyboard focus clear the sticky stage. With reduced motion enabled, confirm graphics settings remain available. Simulate context loss and verify the factory still, credits and configuration summary.
+6. Record browser, device, viewport, physical GPU or software renderer, selected level and acceptance decision. To repeat the local comparison, build the production app, set VELOCITY_BENCHMARK=1, and run npm run test:e2e -- e2e/performance.spec.ts --grep "active orbit benchmark" --workers=1.

@@ -2,7 +2,7 @@
 
 VELOCITY is a cinematic 3D automotive showroom. Visitors will explore a vehicle under studio lighting, configure its appearance, and frame a photograph.
 
-**Current phase · 7 — Vehicle configurator.** Choose CarConcept’s exterior paint and finish, inspect the result and reset to the factory specification. When the 3D preview is unavailable, the summary keeps the chosen specification and the still shows factory paint.
+**Current phase 8 - Performance experience.** The showroom adjusts resolution and shadow detail during active use. Choose Auto, High, Balanced or Economy beneath the vehicle.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 7 checklist](docs/testing.md#phase-7-manual-acceptance).
+Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 8 checklist](docs/testing.md#phase-8-manual-acceptance).
 
 | To understand | Read |
 | --- | --- |

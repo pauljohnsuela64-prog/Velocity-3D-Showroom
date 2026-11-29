@@ -9,8 +9,9 @@
 | 2026-11-28 | 4 · Cinematic hero | Complete | PR #5 merged at `d5485fe` and CI run 46108466687 passed. |
 | 2026-11-28 | 5 · Scroll-driven experience | Complete | PR #6 merged at `98055cd` and CI run 46137168212 passed. |
 | 2026-11-28 | 6 · Interactive showroom | Complete | PR #7 merged at `bf82827`, CI run 46231824726 passed, and the PR records eight passed manual checks. |
-| 2026-11-29 | 7 · Vehicle configurator | In progress | Local implementation and acceptance. |
-| — | 8–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-11-29 | 7 · Vehicle configurator | Complete | PR #8 merged at `4553ac9`, CI run 46237065176 passed, and the PR records eight passed manual checks. |
+| 2026-11-29 | 8 · Performance experience | In progress | Local implementation and human acceptance. |
+| — | 9–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -110,3 +111,23 @@ The configurator supports three primary body colors and two finishes. Seven CarC
 Lint, strict TypeScript, seven unit tests, the production build, all 23 Playwright tests with two workers, and the whitespace check passed. Browser verification sampled the WebGL drawing buffer to distinguish paint and roughness changes at a fixed view and verify exact restoration after reset. Invalid IDs, isolation, cleanup, fallback, keyboard navigation, layout and idle drawing were checked. Independent code and visual review covered the material mapping, the 1440 px blue/satin layout and the 320 px fallback. Review prompted a correction to the phase table and use of the drawing buffer for reset verification.
 
 On Windows Chromium with SwiftShader, a 735 by 551 buffer settled in 5.107 s including a 48 ms local model request and 1.698 s reveal. After a paint change the idle test counted zero additional indexed draws in 500 ms. The GLB remains 6,754,016 bytes and the lazy studio bundle is 236.40 kB gzipped. The build retains the existing minified chunk advisory. Physical GPU timing and human acceptance are pending. See the [Phase 7 manual checklist](testing.md#phase-7-manual-acceptance).
+
+## Phase 8 handoff
+
+Clean main matched freshly fetched origin/main at 4553ac9 before the Phase 8 branch was created. PR #8 records eight passed manual checks for Phase 7 and CI run 46237065176 passed.
+
+The same Windows Chromium/ANGLE SwiftShader benchmark ran against the Phase 7 and Phase 8 production builds. Each sample used one Playwright worker, a 1440 by 900 viewport at device DPR 1, reduced motion, and 36 rotation commands issued on successive animation callbacks. Timing measures browser frame spacing during interaction. Draw counts include indexed and non-indexed WebGL submissions. The benchmark counts idle submissions for another 500 ms after the final frame.
+
+| Measure | Phase 7 | Phase 8 Auto |
+| --- | ---: | ---: |
+| Final drawing buffer | 735 by 551 | 477 by 358 |
+| Median / p95 active frame spacing | 383.4 / 483.3 ms | 266.7 / 366.6 ms |
+| Orbit draw calls | 7,920 | 4,282 |
+| Idle draw calls | 0 | 0 |
+| Final shadow target dimensions | 1024 square | 256 square |
+| App / lazy studio gzip | 120.41 / 236.40 kB | 120.80 / 236.73 kB |
+
+Auto ended at Economy. The final drawing buffer contains 170,766 pixels versus 404,985 at baseline; the final shadow target covers 65,536 versus 1,048,576 texels per attachment. These are allocation dimensions, not measured VRAM bytes. The same model, geometry and environment remain resident. Lower buffer resolution and reuse of the static shadow both affect this comparison. Results are individual software-renderer runs; physical GPU timing, total VRAM and battery use remain unmeasured.
+
+Independent code and visual review checked the graphics control at 1440 and 320 px. Review led to a 44 px target, extra mobile anchor clearance and a deterministic slow-submission test. Human acceptance is pending. See the [Phase 8 manual checks](testing.md#phase-8-manual-acceptance).
+Final verification passed lint, strict TypeScript, nine unit tests, the production build, all 27 Playwright tests with two workers, and the whitespace check. Browser checks include constrained Auto, manual override, buffer resizing, 256 and 512 square shadow passes, hidden-document suspension and resume, and context-loss fallback. The existing lazy-chunk size advisory remains.
