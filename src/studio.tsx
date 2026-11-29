@@ -12,6 +12,7 @@ import type { StageState } from './VehicleStage'
 import type { StoryProgress } from './storyProgress'
 import type { VisitorControls } from './visitorControls'
 import { bindOrbit, VisitorCamera } from './visitorCamera'
+import { bindBodyPaint } from './bodyPaint'
 
 extend({ DirectionalLight, Mesh, MeshStandardMaterial, PlaneGeometry })
 
@@ -108,6 +109,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
   let revealFrame = 0
   let unsubscribeStory: (() => void) | undefined
   let unsubscribeVisitor: (() => void) | undefined
+  let releasePaint: (() => void) | undefined
   const stop = () => {
     if (session.signal.aborted) return
     session.abort()
@@ -115,6 +117,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     cancelAnimationFrame(revealFrame)
     unsubscribeStory?.()
     unsubscribeVisitor?.()
+    releasePaint?.()
     controls?.setActive(false)
     reveal?.kill()
     observer?.disconnect()
@@ -259,6 +262,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
         <meshStandardMaterial color="#333438" roughness={0.84} />
       </mesh>
     </>)
+    releasePaint = bindBodyPaint(model, () => store.getState().invalidate())
     const settle = () => {
       if (reveal ? reveal.progress() === 1 : motion.progress === 1) return
       reveal?.progress(1)

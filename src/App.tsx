@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react'
 import { ButtonLink, Container, SectionHeading } from './components'
 
 import VehicleStage from './VehicleStage'
+import { Configurator } from './Configurator'
 
 gsap.registerPlugin(useGSAP)
 
@@ -105,6 +106,7 @@ export default function App() {
               <ButtonLink href="#studio">Explore the studio <span aria-hidden="true">↓</span></ButtonLink>
             </div>
             <div className="story-stage"><VehicleStage story={story} /></div>
+            <Configurator />
             <section id="studio" tabIndex={-1} className="studio" aria-labelledby="studio-title">
               <SectionHeading id="studio-title">The studio</SectionHeading>
               <section id="front-wheel" ref={wheel} tabIndex={-1} className="chapter" aria-labelledby="wheel-title">

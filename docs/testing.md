@@ -69,3 +69,12 @@ For each phase, an independent reviewer checks the actual diff and acceptance ev
 4. Press the zoom buttons repeatedly in each direction. Confirm zoom stops at both limits. Check keyboard plus and minus.
 5. On a touch device, swipe sideways to rotate and vertically to scroll. Follow a chapter link, then scroll backwards. Check that the story regains control and the page remains navigable.
 6. Enable reduced motion, repeat inspection and exit with Escape. Check that focus returns to Inspect vehicle. Simulate a lost WebGL context during inspection and confirm the still image, status and credits remain available.
+
+## Phase 7 manual acceptance
+
+1. Preview the production build and select Atlantic blue, then Garnet. Watch the hood, doors and pillars. Check that glass, lamps, wheels, secondary roof paint and interior retain their original appearance.
+2. Compare Factory gloss and Satin at the same camera angle. Check that the highlight softens and the configuration summary agrees with both selected radios.
+3. Rotate or zoom, change paint, then reset configuration. The original champagne and gloss should return at the current camera angle. Separately use Reset view to check camera ownership.
+4. At 320 px and desktop widths, use Tab, arrow keys and Space. Check focus, wrapping, the selected indicator and access to every control. Repeat with reduced motion.
+5. Delay the GLB and choose a finish before it loads. Confirm the first settled car reflects the selection. Block the model or simulate context loss and repeat. The status should identify the factory still while the summary remains editable.
+6. Inspect a performance trace after changing paint. Once the frame is drawn and other motion has settled, check that rendering returns to idle. Record device, browser, viewport and acceptance decision in progress.
