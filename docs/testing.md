@@ -61,3 +61,11 @@ For each phase, an independent reviewer checks the actual diff and acceptance ev
 4. Load the preview directly at /#headlamp with a throttled connection. Verify that the model opens at the lamp when ready. Block the GLB and reload to check the still, status, credits and chapter navigation.
 5. Enable reduced motion while reading, then reload. Confirm the chapters remain readable in order, the stage releases its pin and the vehicle holds the overview. Check a performance trace after scrolling stops.
 6. Record browser, device, viewport, date and acceptance decision in progress.
+## Phase 6 manual acceptance
+
+1. Open the production preview on desktop. Activate **Inspect vehicle** during the reveal. Confirm the camera settles immediately and focus moves into the view.
+2. Drag horizontally through a full turn. Use both arrow keys and the rotation buttons. Confirm front, side and rear presets frame the car at narrow and wide viewport sizes.
+3. Use the wheel and lamp markers and their Camera view menu equivalents. Confirm each frames the named detail. Reset with Home and with Reset view.
+4. Press the zoom buttons repeatedly in each direction. Confirm zoom stops at both limits. Check keyboard plus and minus.
+5. On a touch device, swipe sideways to rotate and vertically to scroll. Follow a chapter link, then scroll backwards. Check that the story regains control and the page remains navigable.
+6. Enable reduced motion, repeat inspection and exit with Escape. Check that focus returns to Inspect vehicle. Simulate a lost WebGL context during inspection and confirm the still image, status and credits remain available.

@@ -2,6 +2,7 @@
 
 declare global {
   interface Window {
+    storyZoom?: number
     storyView?: number[]
     storyDraws: number
   }
@@ -13,14 +14,17 @@ async function observeCamera(page: Page) {
   await page.addInitScript(() => {
     const gl = WebGL2RenderingContext.prototype
     const viewUniforms = new WeakSet<WebGLUniformLocation>()
+    const projectionUniforms = new WeakSet<WebGLUniformLocation>()
     const getLocation = gl.getUniformLocation
     gl.getUniformLocation = function (program, name) {
       const location = getLocation.call(this, program, name)
+      if (name === 'projectionMatrix' && location) projectionUniforms.add(location)
       if (name === 'viewMatrix' && location) viewUniforms.add(location)
       return location
     }
     const upload = gl.uniformMatrix4fv
     gl.uniformMatrix4fv = function (location, transpose, data, ...range) {
+      if (location && projectionUniforms.has(location)) window.storyZoom = Array.from(data)[0]
       if (location && viewUniforms.has(location)) {
         window.storyView = Array.from(data).slice(0, 16)
       }
@@ -115,4 +119,103 @@ test('a deferred model opens at the requested chapter without replaying the hero
   await expect.poll(() => readView(page)).not.toBe(lamp)
   await goTo(page, '#headlamp')
   await expect.poll(() => readView(page)).toBe(lamp)
+})
+
+test('visitor camera rotates, zooms within bounds, selects details and resets without idle draws', async ({ page }, testInfo) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await observeCamera(page)
+  await page.goto('/')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('Inspect vehicle').click({ timeout: 30_000 })
+  const canvas = page.locator('.studio-canvas')
+  await expect.poll(() => readView(page)).toBeTruthy()
+  const original = await readView(page)
+  await canvas.press('ArrowRight')
+  await expect.poll(() => readView(page)).not.toBe(original)
+  await button('Rotate right').evaluate((element: HTMLButtonElement) => {
+    for (let step = 1; step < 24; step++) element.click()
+  })
+  await expect.poll(() => readView(page)).toBe(original)
+  await button('Inspect front wheel').click()
+  await expect.poll(() => readView(page)).not.toBe(original)
+  const camera = page.getByRole('combobox', { name: 'Camera view' })
+  const poses = new Set<string | undefined>()
+  for (const option of ['front', 'side', 'rear', 'wheel', 'lamp']) {
+    const before = await readView(page)
+    await camera.selectOption(option)
+    await expect.poll(() => readView(page)).not.toBe(before)
+    poses.add(await readView(page))
+  }
+  expect(poses.size).toBe(5)
+  await canvas.press('Home')
+  await expect.poll(() => readView(page)).toBe(original)
+  const readZoom = () => page.evaluate(() => window.storyZoom)
+  for (const name of ['Zoom in', 'Zoom out']) {
+    const before = await readZoom()
+    // Burst input exercises the same native button handler used by individual clicks.
+    await button(name).evaluate((element: HTMLButtonElement) => {
+      for (let step = 0; step < 30; step++) element.click()
+    })
+    await expect.poll(() => readZoom()).not.toBe(before)
+    const limit = await readZoom()
+    await button(name).evaluate((element: HTMLButtonElement) => element.click())
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+    expect(await readZoom()).toBe(limit)
+  }
+  await button('Reset view').click()
+  await expect.poll(() => readView(page)).toBe(original)
+  const box = await canvas.boundingBox()
+  if (!box) throw new Error('Missing visitor canvas')
+  const from = { x: box.x + box.width * 0.45, y: box.y + box.height * 0.5 }
+  const drawsBeforeDrag = await page.evaluate(() => window.storyDraws)
+  await page.mouse.move(from.x, from.y)
+  await page.mouse.down()
+  await page.mouse.move(from.x + 75, from.y, { steps: 5 })
+  await page.mouse.up()
+  await expect.poll(() => readView(page)).not.toBe(original)
+  const dragDraws = await page.evaluate(() => window.storyDraws) - drawsBeforeDrag
+  expect(dragDraws).toBeGreaterThan(0)
+  await page.screenshot({ path: testInfo.outputPath('visitor-desktop.png') })
+  await expect.poll(() => page.evaluate(async () => {
+    const before = window.storyDraws
+    await new Promise(resolve => setTimeout(resolve, 500))
+    return window.storyDraws - before
+  })).toBe(0)
+  await testInfo.attach('visitor-draws', { body: JSON.stringify({ dragDraws, idleDrawsOver500ms: 0 }), contentType: 'application/json' })
+  await canvas.press('Escape')
+  await expect(button('Inspect vehicle')).toBeVisible()
+})
+
+test.describe('touch inspection', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('horizontal touch rotates while vertical touch scrolls the document', async ({ page }, testInfo) => {
+    await observeCamera(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Inspect vehicle' }).click({ timeout: 30_000 })
+    const canvas = page.locator('.studio-canvas')
+    const before = await readView(page)
+    const box = await canvas.boundingBox()
+    if (!box) throw new Error('Missing touch canvas')
+    const start = { x: Math.round(box.x + box.width * 0.4), y: Math.round(box.y + box.height * 0.65) }
+    const cdp = await page.context().newCDPSession(page)
+    const swipe = async (dx: number, dy: number) => {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [start] })
+      for (let i = 1; i <= 5; i++) {
+        await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: start.x + dx * i / 5, y: start.y + dy * i / 5 }] })
+      }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    await swipe(80, 0)
+    await expect.poll(() => readView(page)).not.toBe(before)
+    await page.screenshot({ path: testInfo.outputPath('visitor-mobile.png') })
+    const scroll = await page.evaluate(() => window.scrollY)
+    await swipe(0, -90)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scroll)
+    await goTo(page, '#headlamp')
+    await expect(page.getByRole('button', { name: 'Inspect vehicle' })).toBeVisible()
+    await expect(page.getByRole('img', { name: 'Front headlamp and hood detail' })).toBeVisible()
+    await cdp.detach()
+  })
 })

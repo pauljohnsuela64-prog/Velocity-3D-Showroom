@@ -10,6 +10,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { StageState } from './VehicleStage'
 import type { StoryProgress } from './storyProgress'
+import type { VisitorControls } from './visitorControls'
+import { bindOrbit, VisitorCamera } from './visitorCamera'
 
 extend({ DirectionalLight, Mesh, MeshStandardMaterial, PlaneGeometry })
 
@@ -75,14 +77,17 @@ function storyShots(model: Object3D, bounds: Box3) {
   if (lampBox.isEmpty()) throw new Error('Near-side lamp geometry unavailable')
   // Include the fender and hood around the details for orientation.
   const wheelHeight = wheelBox.max.y - wheelBox.min.y
+  const wheelMarker = wheelBox.getCenter(new Vector3())
+  wheelMarker.z = wheelBox.max.z
+  const lampMarker = lampBox.getCenter(new Vector3())
   return [
     { box: bounds, direction: new Vector3(0.7, 0.32, 1), light: 0.95 },
-    { box: wheelBox.expandByScalar(wheelHeight * 0.25), direction: new Vector3(0.22, 0.18, 1), light: 0.78 },
-    { box: lampBox.expandByScalar(wheelHeight * 0.42), direction: new Vector3(1, 0.48, 0.75), light: 1.13 },
+    { box: wheelBox.expandByScalar(wheelHeight * 0.25), direction: new Vector3(0.22, 0.18, 1), light: 0.78, marker: wheelMarker },
+    { box: lampBox.expandByScalar(wheelHeight * 0.42), direction: new Vector3(1, 0.48, 0.75), light: 1.13, marker: lampMarker },
   ] as const
 }
 
-export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, report: (state: StageState) => void, skip?: AbortSignal, story?: StoryProgress) {
+export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, report: (state: StageState) => void, skip?: AbortSignal, story?: StoryProgress, controls?: VisitorControls) {
   const canvas = document.createElement('canvas')
   canvas.setAttribute('role', 'img')
   canvas.setAttribute('aria-label', 'Three-quarter studio view of the vehicle')
@@ -102,12 +107,15 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
   let reveal: gsap.core.Tween | undefined
   let revealFrame = 0
   let unsubscribeStory: (() => void) | undefined
+  let unsubscribeVisitor: (() => void) | undefined
   const stop = () => {
     if (session.signal.aborted) return
     session.abort()
     lifetime.removeEventListener('abort', stop)
     cancelAnimationFrame(revealFrame)
     unsubscribeStory?.()
+    unsubscribeVisitor?.()
+    controls?.setActive(false)
     reveal?.kill()
     observer?.disconnect()
     root?.unmount()
@@ -158,7 +166,33 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     let aspect = size.width / size.height
     const target = new Box3()
     const direction = new Vector3()
+    let visitor: VisitorCamera | undefined
+    const stage = host.closest('.studio-stage')
+    function updateMarker(name: string, point: Vector3, facing: boolean) {
+      const marker = stage?.querySelector<HTMLElement>(`[data-hotspot="${name}"]`)
+      if (!marker) return
+      const projected = point.clone().project(camera)
+      marker.hidden = !facing || Math.abs(projected.x) > 0.94 || Math.abs(projected.y) > 0.94
+        || Math.abs(projected.z) > 1
+      marker.style.setProperty('--hotspot-x', `${(1 + projected.x) * 50}%`)
+      marker.style.setProperty('--hotspot-y', `${(1 - projected.y) * 50}%`)
+    }
     function compose() {
+      if (visitor) {
+        const subject = visitor.subject
+        const shot = subject === 'wheel' ? shots[1] : subject === 'lamp' ? shots[2] : shots[0]
+        const view = subject === 'vehicle' ? visitor.direction() : shot.direction.clone()
+        camera.zoom = visitor.magnification
+        frame(camera, shot.box, aspect, 1, view)
+        camera.updateMatrixWorld()
+        scene.environmentIntensity = shot.light
+        canvas.setAttribute('aria-label', subject === 'wheel' ? 'Front wheel and fender detail' :
+          subject === 'lamp' ? 'Front headlamp and hood detail' : 'Interactive vehicle view')
+        updateMarker('wheel', shots[1].marker, subject === 'vehicle' && view.z > 0.28)
+        updateMarker('lamp', shots[2].marker, subject === 'vehicle' && view.x > 0.15 && view.z > -0.1)
+        return
+      }
+      camera.zoom = 1
       const description = position < 0.25 ? 'Three-quarter studio view of the vehicle' :
         position < 0.75 ? 'Front wheel and fender detail' : 'Front headlamp and hood detail'
       if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description)
@@ -232,16 +266,54 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       compose()
       store.getState().invalidate()
     }
+    const renderVisitor = () => {
+      compose()
+      store.getState().invalidate()
+    }
+    const endDrag = bindOrbit(canvas, session.signal, () => Boolean(visitor), radians => {
+      visitor?.rotate(radians)
+      renderVisitor()
+    })
+    const releaseVisitor = () => {
+      if (!visitor) return
+      endDrag()
+      visitor = undefined
+      canvas.style.removeProperty('touch-action')
+      canvas.style.removeProperty('cursor')
+      controls?.setActive(false)
+      renderVisitor()
+    }
+    unsubscribeVisitor = controls?.subscribe(command => {
+      if (command === 'enter') {
+        if (visitor || !presented) return
+        settle()
+        visitor = new VisitorCamera()
+        canvas.style.touchAction = 'pan-y pinch-zoom'
+        canvas.style.cursor = 'grab'
+        controls.setActive(true)
+      } else if (command === 'exit') {
+        releaseVisitor()
+        return
+      } else if (!visitor || !visitor.apply(command)) {
+        return
+      }
+      renderVisitor()
+    })
     const seek = () => {
       const next = preference.matches ? 0 : story?.get() ?? 0
       if (next === position) return
       // Settle the elapsed-time reveal before scroll takes permanent camera ownership.
       settle()
       position = next
+      if (visitor) {
+        releaseVisitor()
+        return
+      }
       compose()
       store.getState().invalidate()
     }
     const options = { signal: session.signal }
+    window.addEventListener('hashchange', releaseVisitor, options)
     preference.addEventListener('change', () => { settle(); seek() }, options)
     skip?.addEventListener('abort', settle, options)
     document.addEventListener('visibilitychange', settle, options)

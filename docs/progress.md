@@ -7,8 +7,9 @@
 | 2026-11-27 | 2 · Visual design system | Complete | Verified PR #3 merged at `d7def7f`. Clean local main matched origin/main. |
 | 2026-11-27 | 3 · 3D rendering engine | Complete | PR #4 merged at `8abca87`. Clean main matched origin/main. |
 | 2026-11-28 | 4 · Cinematic hero | Complete | PR #5 merged at `d5485fe` and CI run 46108466687 passed. |
-| 2026-11-28 | 5 · Scroll-driven experience | Awaiting human acceptance | Local branch `feat/phase-5-scroll`. |
-| — | 6–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-11-28 | 5 · Scroll-driven experience | Complete | PR #6 merged at `98055cd` and CI run 46137168212 passed. |
+| 2026-11-28 | 6 · Interactive showroom | In progress | Local branch `feat/phase-6-showroom`. |
+| — | 7–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -76,4 +77,14 @@ Lint, strict type checking, five unit tests, the production build, sixteen Playw
 
 A 1440 by 900 Windows Chromium SwiftShader run with three concurrent workers recorded 5.731 seconds to the settled hero, including a 44 ms localhost GLB request and 1.526 seconds of reveal. The 735 by 551 drawing buffer registered zero new draws during 500 ms of hero rest. The detail test also observed zero indexed draws over 500 ms after scrolling and resizing. These samples cover software rendering. Physical mobile GPU and touch testing remain open. The lazy renderer is 235.11 kB gzipped and still triggers Vite's chunk size advisory.
 
-Human acceptance uses the [Phase 5 checklist](testing.md#phase-5-manual-acceptance).
+[PR #6](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/pull/6) records eight passed manual acceptance checks and independent review. The merge, successful CI and authorization for Phase 6 close Phase 5.
+
+## Phase 6 handoff
+
+Inspection reuses the CarConcept canvas. Horizontal dragging and keyboard steps rotate the vehicle through 360 degrees. Three exterior presets and two model-derived detail views share bounded zoom and reset. Exit, chapter navigation and story movement return camera ownership to the story.
+
+Independent review caught a mobile toolbar obscuring the near wheel, insufficient hotspot hit areas and incorrect zoom and fallback assertions. Final visual review at 390 by 844 and 1440 by 900 confirmed the wrapped toolbar clears the vehicle. Hotspots have 44 px targets. Browser tests check GPU projection uploads for zoom and view matrices for rotation.
+
+Lint, strict TypeScript, five unit tests, production build and all eighteen Playwright tests passed. A two-worker Chromium SwiftShader run measured 4.168 seconds from navigation to ready, including a 1.738-second reveal and 87 ms local model request. The 735 by 551 buffer registered zero additional draws over 500 ms idle. The inspection test separately observed zero indexed draws over 500 ms after dragging. The lazy renderer is 236.26 kB gzipped and exceeds Vite's minified chunk advisory. Physical phone GPU timing and human acceptance remain pending. Follow the [manual checks](testing.md#phase-6-manual-acceptance).
+
+Six timing-sensitive browser cases passed three repetitions each with two workers (18/18), covering sparse frames, reveal interruptions, touch scrolling and inspection controls.
