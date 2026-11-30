@@ -10,8 +10,9 @@
 | 2026-11-28 | 5 · Scroll-driven experience | Complete | PR #6 merged at `98055cd` and CI run 46137168212 passed. |
 | 2026-11-28 | 6 · Interactive showroom | Complete | PR #7 merged at `bf82827`, CI run 46231824726 passed, and the PR records eight passed manual checks. |
 | 2026-11-29 | 7 · Vehicle configurator | Complete | PR #8 merged at `4553ac9`, CI run 46237065176 passed, and the PR records eight passed manual checks. |
-| 2026-11-29 | 8 · Performance experience | In progress | Local implementation and human acceptance. |
-| — | 9–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-11-29 | 8 · Performance experience | Complete | PR #9 merged at `5462f0e`, CI run 46254320929 passed and the PR records eight passed manual checks. |
+| 2026-11-30 | 9 · Photography mode | In progress | Local implementation, review and human acceptance. |
+| — | 10–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -142,3 +143,22 @@ Each test now starts a fresh page and runs one eight-step orbit with the origina
 
 Manual retest pending: open the production preview, enter inspection with Auto and rotate under sustained load. After Auto drops a level, select High and continue rotating. Confirm that High holds, the paint and view remain intact, and a performance trace shows no new draws after releasing the controls. Hosted confirmation requires human publication.
 Final verification passed lint, strict TypeScript, all nine unit tests, the production build, all 28 Playwright tests with two workers, and the whitespace check. The orbit benchmark observed zero additional draw calls over 500 ms idle.
+
+## Phase 9 handoff
+
+Clean main matched origin/main at 5462f0e before creating feat/phase-9-photography. PR #9 records eight passed manual checks; CI run 46254320929 succeeded on the Phase 8 changes.
+
+Photography opens within live inspection. Camera adjustments apply to a copy of the inspection pose, and Escape returns to that pose. The centered composition offers three aspect ratios and optional thirds. The same WebGL renderer draws the configured vehicle at the output dimensions. PNGs carry a visible attribution strip and the complete local creator, source, license and modification notice in the Description metadata. The export button is unavailable in fallback. A failed credit request prevents download.
+
+Independent visual review found the initial phone crop enlarged the small interactive buffer and the preview omitted the space covered by credits. The final capture uses a cropped camera projection at native export resolution and shows the credit area in the preview. Final independent code and visual review passed on both the phone and desktop compositions.
+
+Three two-worker repetitions per ratio passed on Windows Chromium/SwiftShader, using Atlantic blue, Satin, High graphics and reduced motion. The measured interval begins before clicking Export PNG and ends after saving the local download. File sizes depend on the composition.
+
+| Ratio | PNG dimensions | PNG bytes | Measured time |
+| --- | --- | ---: | --- |
+| 3:2 | 1200 by 800 | 448,646 | 1.30 to 2.66 s |
+| Square | 1200 by 1200 | 776,834 | 1.37 to 1.81 s |
+| 16:9 | 1200 by 675 | 441,306 | 1.20 to 1.61 s |
+
+Each capture restored the interactive buffer (735 by 551 on desktop, 286 by 160 at phone width) and registered zero additional indexed draws over 500 ms at rest. The largest output is 1.44 megapixels. Shadow detail follows the active graphics setting. Physical-phone download behavior, hardware GPU timing and color-managed displays remain manual checks. Human acceptance is pending; follow the [Phase 9 checklist](testing.md#phase-9-manual-acceptance).
+Final lint, strict TypeScript, all 14 unit tests, production build, all 35 Playwright tests with two workers and whitespace checks passed. Tests included held-encode cancellation on Escape and context loss, missing-credit failure, pose restoration and nonpersistent WebGL drawing buffers. The lazy studio bundle is 237.78 kB gzipped and retains the existing Vite chunk advisory.

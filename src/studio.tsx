@@ -4,15 +4,16 @@ import { Environment } from '@react-three/drei/core/Environment'
 import {
   Box3, Color, DirectionalLight, Fog, Material, Mesh, MeshStandardMaterial,
   Object3D, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, Texture,
-  Vector3, WebGLRenderer, type WebGLRenderTarget,
+  Vector2, Vector3, WebGLRenderer, type WebGLRenderTarget,
 } from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import type { StageState } from './VehicleStage'
 import type { StoryProgress } from './storyProgress'
-import type { VisitorControls } from './visitorControls'
+import { photoRatios, photoWidth, type VisitorControls } from './visitorControls'
 import { bindOrbit, VisitorCamera } from './visitorCamera'
 import { bindBodyPaint } from './bodyPaint'
+import { exportPhoto, photoCrop } from './photoExport'
 import { createGraphics, profiles } from './graphics'
 
 extend({ DirectionalLight, Mesh, MeshStandardMaterial, PlaneGeometry })
@@ -112,6 +113,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
   let unsubscribeVisitor: (() => void) | undefined
   let releasePaint: (() => void) | undefined
   let releaseGraphics: (() => void) | undefined
+  let releasePhotography: (() => void) | undefined
   let probe = 0
   const stop = () => {
     if (session.signal.aborted) return
@@ -120,6 +122,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     cancelAnimationFrame(revealFrame)
     unsubscribeStory?.()
     unsubscribeVisitor?.()
+    releasePhotography?.()
     releasePaint?.()
     releaseGraphics?.()
     cancelAnimationFrame(probe)
@@ -320,6 +323,55 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       visitor?.rotate(radians)
       renderVisitor()
     })
+    if (controls) {
+      let inspection: VisitorCamera | undefined
+      let photoSession: AbortController | undefined
+      const unsubscribe = controls.onPhoto(() => {
+        endDrag()
+        if (controls.isPhoto() && visitor) {
+          inspection = visitor
+          visitor = Object.assign(new VisitorCamera(), inspection)
+          photoSession = new AbortController()
+        } else {
+          photoSession?.abort()
+          photoSession = undefined
+          if (visitor && inspection) {
+            visitor = inspection
+            compose()
+            store.getState().invalidate()
+          }
+          inspection = undefined
+        }
+      })
+      const unbind = controls.bindCapture((ratio, signal) => {
+        if (!photoSession || document.hidden || gl.getContext().isContextLost()) {
+          throw new Error('Live frame unavailable.')
+        }
+        const size = gl.getSize(new Vector2())
+        const dpr = gl.getPixelRatio()
+        const crop = photoCrop(size.x, size.y, ratio)
+        const shot = camera.clone()
+        shot.setViewOffset(size.x, size.y, crop.x, crop.y, crop.width, crop.height)
+        // Exclude the explicit capture workload from automatic interactive timing.
+        cancelAnimationFrame(probe)
+        probe = 0
+        activeFrame = false
+        try {
+          gl.setDrawingBufferSize(photoWidth, photoWidth / photoRatios[ratio], 1)
+          gl.render(scene, shot)
+          // Copy before returning to the browser or resizing its transient buffer.
+          return exportPhoto(canvas, ratio, AbortSignal.any([signal, photoSession.signal, session.signal]))
+        } finally {
+          gl.setDrawingBufferSize(size.x, size.y, dpr)
+          store.getState().invalidate()
+        }
+      })
+      releasePhotography = () => {
+        photoSession?.abort()
+        unsubscribe()
+        unbind()
+      }
+    }
     const releaseVisitor = () => {
       if (!visitor) return
       endDrag()
@@ -351,6 +403,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       // Settle the elapsed-time reveal before scroll takes permanent camera ownership.
       settle()
       position = next
+      if (controls?.isPhoto()) return
       activeFrame = true
       if (visitor) {
         releaseVisitor()

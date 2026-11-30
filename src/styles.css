@@ -211,7 +211,7 @@
 @media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference) {
   #studio, .chapter, .studio a { scroll-margin-top: calc(var(--stage-mobile-height) + 90px + 1rem); }
 }
-.inspect-toggle, .reset-view, .camera-controls :is(button,select), .vehicle-hotspot {
+.inspect-toggle, .reset-view, .photo-toggle, .photo-controls :is(button,select), .camera-controls :is(button,select), .vehicle-hotspot {
   color: var(--color-champagne, #decba5); background: #202121; border: 1px solid #776f60;
   padding: .35rem .6rem; min-height: 44px; cursor: pointer; font: inherit;
 }
@@ -220,6 +220,25 @@
 .vehicle-hotspot { position: absolute; left: var(--hotspot-x); top: var(--hotspot-y); transform: translate(-50%, -50%); border-radius: 50%; height: 44px; width: 44px; padding: 0; background: transparent; border: 0; isolation: isolate; }
 .studio-stage:not([data-inspecting="true"]) .vehicle-hotspot, .vehicle-hotspot[hidden] { display: none; }
 .studio-canvas:focus-visible { outline-offset: -4px; }
+
+.studio-stage[data-photo="true"] .vehicle-hotspot { display: none; }
+.photo-mask {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  pointer-events: none; container-type: size;
+}
+.photo-frame { position: relative; box-shadow: 0 0 0 100vmax rgb(5 6 8 / 87%); }
+.photo-credit-area { position: absolute; inset: auto 0 0; background: rgb(0 0 0 / 82%); }
+.photo-frame[data-guides="true"] {
+  --guide: rgb(255 255 255 / 58%);
+  --thirds: transparent calc(100% / 3 - .5px), var(--guide) calc(100% / 3 - .5px) calc(100% / 3 + .5px),
+    transparent calc(100% / 3 + .5px) calc(200% / 3 - .5px), var(--guide) calc(200% / 3 - .5px) calc(200% / 3 + .5px),
+    transparent calc(200% / 3 + .5px);
+  background: linear-gradient(to right, var(--thirds)), linear-gradient(to bottom, var(--thirds));
+}
+.photo-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; width: 100%; }
+.photo-controls label { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; }
+.photo-controls input { accent-color: var(--color-champagne); }
+.photo-controls [role="status"] { color: var(--color-muted); font-size: .875rem; }
 
 .vehicle-hotspot::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: #202121; border: 1px solid currentColor; z-index: -1; }
 

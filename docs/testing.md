@@ -87,3 +87,12 @@ For each phase, an independent reviewer checks the actual diff and acceptance ev
 4. Stop moving and record a performance trace. Switch tabs during the reveal or inspection, return, and check that the viewer settles and responds again.
 5. At 320 px follow both chapter links. Check that headings and keyboard focus clear the sticky stage. With reduced motion enabled, confirm graphics settings remain available. Simulate context loss and verify the factory still, credits and configuration summary.
 6. Record browser, device, viewport, physical GPU or software renderer, selected level and acceptance decision. To repeat the local comparison, build the production app, set VELOCITY_BENCHMARK=1, and run npm run test:e2e -- e2e/performance.spec.ts --grep "active orbit benchmark" --workers=1.
+
+## Phase 9 manual acceptance
+
+1. Choose Atlantic blue and Satin, enter inspection and select a recognizable camera preset. Open Photography mode with the keyboard and rotate or zoom. Verify the preset and paint remain recognizable.
+2. Try 3:2, square and 16:9 at desktop and phone widths. Toggle framing guides, inspect the crop edges, and export a PNG. Check for the expected car, material, angle and crop, a legible credit strip and a clean image free of guides.
+3. Open the file locally. Check dimensions of 1200 by 800, 1200 by 1200 or 1200 by 675. In a PNG metadata viewer inspect Description for the complete source, creator, CC BY 4.0 and modification notice.
+4. Change the photo angle, then leave with Escape or Exit photography. Verify the prior inspection angle and zoom return. Exit inspection, use the story links and check camera handoff and paint.
+5. Exercise reduced motion and different graphics settings. Stop moving and confirm idle drawing stops. Try an export with the model blocked or context lost, and interrupt a pending export by leaving photography. Check that no fallback still or canceled image downloads.
+6. Record browser, device, graphics setting, dimensions, file size, download time and acceptance decision in progress.
