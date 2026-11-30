@@ -44,3 +44,11 @@ Each stage owns its quality preference. Auto starts at High. A hero, story or in
 | Economy | 65% of device DPR, capped at 1 | 256 square |
 
 The static car and light share a cached shadow map. A shadow resize disposes its old target and requests a fresh shadow pass. Future geometry or light changes must mark the shadow dirty. A hidden document suspends the scene loop, drops pending timing samples and restores demand rendering on return. Camera and paint remain in their existing owners.
+
+## Photography
+
+Inspection owns a visitor camera pose. Photography saves that pose and works on a separate copy of its angle, zoom and subject. Both modes drive the existing perspective camera. Native scrolling still updates story progress, while the photographer retains the composition until leaving the mode. Exiting photography restores inspection. Exiting inspection or following a chapter releases the camera to the current story position.
+
+A user-initiated export draws once with the live renderer, camera, configured paint, lighting and shadow cache. A temporary camera copy projects the preview crop into a 1200 px wide drawing buffer. In the same JavaScript turn the exporter copies the screen-color result to a bounded 2D canvas, restores the live buffer and requests its next frame. Native PNG encoding runs after the copy. The preview mask, guides, controls and hotspots live in HTML and are excluded. The exported geometry is drawn at output resolution even on a narrow phone. Shadow resolution follows the interactive graphics profile.
+
+Each export includes a visible credit strip and an uncompressed PNG international text chunk containing the distributed credit file. Leaving photography, losing the graphics context or unmounting cancels pending download delivery. Browsers may finish a native encoding operation already in progress. The temporary download URL is revoked after dispatch.

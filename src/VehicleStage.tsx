@@ -2,7 +2,7 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, useSy
 import type { StoryProgress } from './storyProgress'
 import { useStore } from 'zustand'
 import { createGraphics } from './graphics'
-import { createVisitorControls, type VisitorCommand } from './visitorControls'
+import { createVisitorControls, photoCreditHeight, photoRatios, photoWidth, type PhotoRatio, type VisitorCommand } from './visitorControls'
 
 const shortcuts: Partial<Record<string, VisitorCommand>> = {
   ArrowLeft: 'left', ArrowRight: 'right', '+': 'closer', '=': 'closer',
@@ -31,6 +31,12 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
   const [graphics] = useState(createGraphics)
   const quality = useStore(graphics.store)
   const inspecting = useSyncExternalStore(visitor.onActive, visitor.isActive)
+  const photo = useSyncExternalStore(visitor.onPhoto, visitor.isPhoto)
+  const [ratio, setRatio] = useState<PhotoRatio>('3:2')
+  const [guides, setGuides] = useState(false)
+  const [exportStatus, setExportStatus] = useState('')
+  const capture = useRef<AbortController | null>(null)
+  const photoToggle = useRef<HTMLButtonElement>(null)
   const helpId = useId()
   const figure = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -38,6 +44,44 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
   const mount = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<StageState>('loading')
   const skipButton = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const cancel = () => {
+      capture.current?.abort()
+      capture.current = null
+    }
+    const unsubscribe = visitor.onPhoto(() => {
+      if (!visitor.isPhoto()) {
+        cancel()
+        setExportStatus('')
+      }
+    })
+    return () => { unsubscribe(); cancel() }
+  }, [visitor])
+
+  async function exportPhoto() {
+    if (!visitor.isPhoto() || capture.current) return
+    const request = new AbortController()
+    capture.current = request
+    setExportStatus('Preparing PNG…')
+    try {
+      const blob = await visitor.capture(ratio, request.signal)
+      if (request.signal.aborted || !visitor.isPhoto()) return
+      const url = URL.createObjectURL(blob)
+      try {
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `velocity-${ratio.replace(':', 'x')}.png`
+        link.click()
+        setExportStatus('PNG download started.')
+      } finally {
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+    } catch {
+      if (!request.signal.aborted) setExportStatus('PNG export failed. Try again.')
+    } finally {
+      if (capture.current === request) capture.current = null
+    }
+  }
   useLayoutEffect(() => {
     if (inspecting) mount.current?.focus({ preventScroll: true })
   }, [inspecting])
@@ -93,11 +137,18 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
   }, [skip, report, story, visitor, graphics])
 
   return (
-    <figure ref={figure} onKeyDown={event => {
+    <figure ref={figure} onKeyDownCapture={event => {
+      if (photo && event.key === 'Escape') {
+        event.preventDefault()
+        event.stopPropagation()
+        visitor.setPhoto(false)
+        photoToggle.current?.focus({ preventScroll: true })
+      }
+    }} onKeyDown={event => {
       if (inspecting && event.key === 'Escape' && event.target !== mount.current &&
           !(event.target instanceof HTMLSelectElement)) visitor.send('exit')
     }}>
-      <div className="studio-stage" data-state={state} data-inspecting={inspecting}>
+      <div className="studio-stage" data-state={state} data-inspecting={inspecting} data-photo={photo}>
         <div className="studio-canvas" ref={mount} tabIndex={inspecting ? 0 : undefined}
           role={inspecting ? 'group' : undefined} aria-label={inspecting ? 'Interactive vehicle view' : undefined}
           aria-describedby={inspecting ? helpId : undefined}
@@ -109,6 +160,11 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
               visitor.send(command)
             }
           }} />
+        {photo && <div className="photo-mask" aria-hidden="true">
+          <div className="photo-frame" data-guides={guides} style={{
+            aspectRatio: photoRatios[ratio], width: `min(100cqw, ${100 * photoRatios[ratio]}cqh)`,
+          }}><span className="photo-credit-area" style={{ height: `${100 * photoCreditHeight / (photoWidth / photoRatios[ratio])}%` }} /></div>
+        </div>}
         <button type="button" className="vehicle-hotspot" data-hotspot="wheel" aria-label="Inspect front wheel"
           title="Inspect front wheel" onClick={() => visitor.send('wheel')}>+</button>
         <button type="button" className="vehicle-hotspot" data-hotspot="lamp" aria-label="Inspect headlamp"
@@ -137,6 +193,17 @@ export default function VehicleStage({ story }: { story?: StoryProgress }) {
           <button type="button" className="inspect-toggle" ref={toggle} aria-pressed={inspecting}
             onClick={() => visitor.send(inspecting ? 'exit' : 'enter')}>{inspecting ? 'Exit inspection' : 'Inspect vehicle'}</button>}
         {inspecting && <button type="button" className="reset-view" onClick={() => visitor.send('reset')}>Reset view</button>}
+        {inspecting && state === 'ready' &&
+          <button type="button" className="photo-toggle" ref={photoToggle} aria-pressed={photo}
+            onClick={() => visitor.setPhoto(!photo)}>{photo ? 'Exit photography' : 'Photography mode'}</button>}
+        {photo && <div role="group" aria-label="Photography controls" className="photo-controls">
+          <label>Aspect ratio <select value={ratio} onChange={event => setRatio(event.target.value as PhotoRatio)}>
+            {Object.keys(photoRatios).map(value => <option key={value}>{value}</option>)}
+          </select></label>
+          <label><input type="checkbox" checked={guides} onChange={event => setGuides(event.target.checked)} /> Framing guides</label>
+          <button type="button" aria-disabled={exportStatus === 'Preparing PNG…'} onClick={exportPhoto}>Export PNG</button>
+          <span role="status">{exportStatus}</span>
+        </div>}
         <a className="stage-credit" ref={credits} href="/models/CREDITS.txt">Vehicle credits</a>
         {state === 'ready' && <label className="graphics-quality">Graphics quality
           <select value={quality.mode} onChange={event => graphics.select(event.target.value)}>

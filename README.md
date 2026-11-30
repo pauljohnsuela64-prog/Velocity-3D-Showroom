@@ -2,7 +2,7 @@
 
 VELOCITY is a cinematic 3D automotive showroom. Visitors will explore a vehicle under studio lighting, configure its appearance, and frame a photograph.
 
-**Current phase 8 - Performance experience.** The showroom adjusts resolution and shadow detail during active use. Choose Auto, High, Balanced or Economy beneath the vehicle.
+**Current phase 9 — Photography mode.** Choose Inspect vehicle, then Photography mode to compose and download a local PNG of the configured CarConcept. The export carries the model credits and license.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 8 checklist](docs/testing.md#phase-8-manual-acceptance).
+Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 9 checklist](docs/testing.md#phase-9-manual-acceptance).
 
 | To understand | Read |
 | --- | --- |
