@@ -190,3 +190,28 @@ test('finishes the vehicle reveal when software-rendered frames arrive slowly', 
   await expect(stage).toHaveAttribute('data-state', 'revealing', { timeout: 30_000 })
   await expect(stage).toHaveAttribute('data-state', 'ready', { timeout: 6000 })
 })
+
+test('a reveal frame one millisecond before its endpoint still completes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => {
+    const frame = window.requestAnimationFrame.bind(window)
+    const realNow = performance.now.bind(performance)
+    let injectedTime: number | undefined
+    let firstRevealFrame: number | undefined
+    const origin = realNow()
+    performance.now = () => injectedTime ?? realNow()
+    window.requestAnimationFrame = callback => frame(timestamp => {
+      const state = document.querySelector('.studio-stage')?.getAttribute('data-state')
+      if (state === 'loading') injectedTime = origin
+      if (state === 'revealing') {
+        firstRevealFrame ??= timestamp
+        injectedTime = origin + (firstRevealFrame === timestamp ? 1449 : 1500)
+        document.documentElement.dataset.sampledEndpoint = 'true'
+      }
+      try { callback(timestamp) } finally { injectedTime = undefined }
+    })
+  })
+  await page.goto('/')
+  await expect(page.locator('.studio-stage')).toHaveAttribute('data-state', 'ready', { timeout: 20_000 })
+  await expect(page.locator('html')).toHaveAttribute('data-sampled-endpoint', 'true')
+})

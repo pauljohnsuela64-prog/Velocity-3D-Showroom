@@ -13,9 +13,9 @@ The HTML stage owns the loading announcement, credits and fallback image. Leavin
 | Phase 7 · Zustand | Share durable selections between controls, scene and summary when configuration spans those consumers. |
 | Phase 13 · Vercel | Serve the approved static build after verifying hosting terms and deployment triggers. |
 
-Keep model IDs, option definitions and allowed combinations in vehicle data. A control changes a selected option ID. The summary reads the selection and the scene maps it to a material. Keep transient camera positions and frame updates inside the scene to avoid rerendering the interface every frame.
+Keep CarConcept paint and finish definitions in the configuration module. A control changes a selected option ID. The summary reads the selection and the scene maps it to a material. Keep transient camera positions and frame updates inside the scene to avoid rerendering the interface every frame.
 
-Lazy-load the viewer behind a readable HTML shell. Preserve a licensed still and textual options for loading errors and unavailable WebGL. Measure frame time, draw calls, texture memory and initial download on a named device. Cap rendering resolution, reduce shadows and pause idle rendering as measurements warrant. Release obsolete geometry, textures and materials when switching vehicles.
+Lazy-load the viewer behind a readable HTML shell. Preserve a licensed still and textual options for loading errors and unavailable WebGL. Measure frame time, draw calls, texture memory and initial download on a named device. Cap rendering resolution, reduce shadows and pause idle rendering as measurements warrant. Release geometry, textures and materials when the studio is torn down.
 
 ## Scroll and camera ownership
 
@@ -52,3 +52,9 @@ Inspection owns a visitor camera pose. Photography saves that pose and works on 
 A user-initiated export draws once with the live renderer, camera, configured paint, lighting and shadow cache. A temporary camera copy projects the preview crop into a 1200 px wide drawing buffer. In the same JavaScript turn the exporter copies the screen-color result to a bounded 2D canvas, restores the live buffer and requests its next frame. Native PNG encoding runs after the copy. The preview mask, guides, controls and hotspots live in HTML and are excluded. The exported geometry is drawn at output resolution even on a narrow phone. Shadow resolution follows the interactive graphics profile.
 
 Each export includes a visible credit strip and an uncompressed PNG international text chunk containing the distributed credit file. Leaving photography, losing the graphics context or unmounting cancels pending download delivery. Browsers may finish a native encoding operation already in progress. The temporary download URL is revoked after dispatch.
+
+## Single-vehicle lifecycle
+
+The stage lazily fetches the packaged CarConcept GLB once per mount. Its single renderer shares one camera between the hero, reversible story, inspection controls and photography. The configurator stores paint and finish in Zustand. The scene binds those selections to CarConcept's primary paint panels, and the HTML summary reads the same selections.
+
+The stage owns the CarConcept fallback still and credit link. Photography reads the local credit file for PNG metadata. On teardown the stage aborts loading, cancels the reveal and releases shared geometries, materials and textures once each. The reveal uses elapsed time and checks the GSAP timeline's completion before returning to idle.

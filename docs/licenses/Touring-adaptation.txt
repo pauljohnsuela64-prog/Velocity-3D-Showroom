@@ -1,0 +1,5 @@
+Touring | VELOCITY showroom adaptation of sedan from Car Kit 3.1
+Created and distributed by Kenney (www.kenney.nl).
+Source: https://kenney.nl/assets/car-kit
+Creative Commons CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+VELOCITY adapted orientation, scale, mesh grouping, paint, glass, wheels, trim and lighting materials for its showroom and rendered its fallback photograph.
