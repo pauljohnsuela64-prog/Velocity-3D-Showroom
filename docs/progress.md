@@ -11,8 +11,9 @@
 | 2026-11-28 | 6 · Interactive showroom | Complete | PR #7 merged at `bf82827`, CI run 46231824726 passed, and the PR records eight passed manual checks. |
 | 2026-11-29 | 7 · Vehicle configurator | Complete | PR #8 merged at `4553ac9`, CI run 46237065176 passed, and the PR records eight passed manual checks. |
 | 2026-11-29 | 8 · Performance experience | Complete | PR #9 merged at `5462f0e`, CI run 46254320929 passed and the PR records eight passed manual checks. |
-| 2026-11-30 | 9 · Photography mode | In progress | Local implementation, review and human acceptance. |
-| — | 10–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-11-30 | 9 · Photography mode | Complete | PR #10 merged at `8eda76f`, CI run 46356906637 passed and the PR records eight passed manual checks. |
+| 2026-12-03 | 10 · Single-vehicle showroom consolidation | Awaiting human acceptance | Approved scope revision. See the final handoff below. |
+| — | 11–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -162,3 +163,37 @@ Three two-worker repetitions per ratio passed on Windows Chromium/SwiftShader, u
 
 Each capture restored the interactive buffer (735 by 551 on desktop, 286 by 160 at phone width) and registered zero additional indexed draws over 500 ms at rest. The largest output is 1.44 megapixels. Shadow detail follows the active graphics setting. Physical-phone download behavior, hardware GPU timing and color-managed displays remain manual checks. Human acceptance is pending; follow the [Phase 9 checklist](testing.md#phase-9-manual-acceptance).
 Final lint, strict TypeScript, all 14 unit tests, production build, all 35 Playwright tests with two workers and whitespace checks passed. Tests included held-encode cancellation on Escape and context loss, missing-credit failure, pose restoration and nonpersistent WebGL drawing buffers. The lazy studio bundle is 237.78 kB gzipped and retains the existing Vite chunk advisory.
+
+## Historical Phase 10 collection trials
+
+PR #10 merged at 8eda76f, CI run 46356906637 succeeded, and the PR records eight passed manual checks for Phase 9. Clean main matched the fetched merge before the collection branch was created.
+
+Touring adapts the generic four-door sedan in Kenney Car Kit 3.1. Its CC0 terms cover modification, redistribution, commercial display and image export. Review of the source and derivative found no manufacturer logos or branded lettering. The application uses a voluntary text credit and the selected model's own PNG notice. The [asset record](asset-licenses.md#phase-10-touring-clearance-2026-11-30) includes the publisher license, dated evidence and shipped GLB hash.
+
+| Asset | CarConcept | Touring |
+| --- | ---: | ---: |
+| GLB transfer bytes | 6,754,016 | 70,964 |
+| Triangles | 213,195 | 2,032 |
+| Live WebGL buffers observed after a switch | 326 | 47 |
+| Selection to ready, local browser test | 1.236 to 1.640 s | 0.260 to 0.396 s |
+
+Measurements use Windows Chromium/SwiftShader at 1440 by 900, High quality, reduced motion, local production preview and two workers. Times include Playwright selection and readiness polling. Across three instrumented runs one WebGL context served the entire collection. Revisited vehicles returned to their earlier buffer counts, obsolete buffers were deleted, each swap produced new offscreen shadow draws and all three runs observed zero indexed draws during 500 ms at rest. These measurements do not estimate VRAM or physical-phone performance.
+
+Independent code, visual and asset-license review prompted a tighter Touring headlamp shot, a more distinct amber lens and a matching regenerated factory WebP (14,326 bytes). Final review verified the asset hash, fallback, photo credits and resource lifecycle. Touring intentionally retains the source's low-poly geometry; seven source triangles have zero area. The production studio chunk is 237.98 kB gzipped and retains Vite's existing minified-size advisory. Timing-sensitive switch, reveal, cleanup and photography checks passed three repetitions each with two workers (12/12). Human acceptance remains open. Follow the [Phase 10 checklist](testing.md#phase-10-manual-acceptance).
+
+Full-suite verification exposed a reveal that could stop one millisecond early. GSAP rounded the eased camera value to 1 before its completion callback ran. The frame loop now checks the timeline's actual progress. Independent follow-up review found no outstanding issues. Lint, strict TypeScript, 15 unit tests, production build and all 43 Playwright scenarios passed. All eight collection scenarios also passed three times each with two workers (24/24), including the new endpoint regression.
+
+On 2026-12-01, all three requested Innerscene candidates underwent original-file inspection and isolated comparison under the production studio lighting. Each GLB contains Innerscene's CC0 dedication. All three failed visual review at the wheel or headlamp. Touring remains the rejected provisional asset and Phase 10 remains open. Lint, strict TypeScript, 15 unit tests, production build and the 43-scenario Playwright suite with two workers passed on the existing collection. [Research record](replacement-research.md) · [Showroom comparisons](reviews/phase-10-innerscene/README.md)
+Independent review inspected all twelve captures, agreed with all three rejections and verified the candidates were absent from the application and production model directories.
+
+The 2026-12-01 mid-engine improvement experiment completed two Blender and showroom iterations. The final wheel and optics improved, but independent visual review rejected the surface-mounted lens fit and visible body-color breakthrough. Independent license review verified original Innerscene provenance and the absence of CarConcept donor components. The candidate is available for human comparison only. Phase 10 stays open. Lint, type checking, 15 unit tests, production build, 43 production browser tests and both final comparison capture tests passed. [Experiment record](replacement-research.md#focused-mid-engine-improvement-experiment-2026-12-01) · [Before and after](reviews/phase-10-mid-engine-experiment/comparison.png)
+On 2026-12-03 the final headlamp experiment stopped after independent visual rejection. The approved wheel geometry was preserved. Lint, strict TypeScript, 15 unit tests, production build, the 43-test production browser suite and both capture tests passed. The experimental geometry gate failed. Touring remains provisional and Phase 10 remains open. [Final visual and geometry record](reviews/phase-10-recessed-headlamp/README.md)
+The subsequent CarConcept-derived Grand Touring experiment stopped after independent visual rejection. Its wheel assemblies and integrated lights retained their shape, but the side surfaces and arches lost quality and the rear remained too similar to CarConcept. The deterministic Blender rebuild, three capture checks and production verification passed. The donor hash remained unchanged. Phase 10 remains open. [Review and ten showroom captures](reviews/phase-10-grand-touring/README.md)
+
+## Phase 10 final handoff — approved single-vehicle scope
+
+The human approved CarConcept as the sole production vehicle and discontinued collection development. The selector, vehicle registry, per-model configuration, switching lifecycle and Touring production assets were removed. Prior candidate research, comparison screenshots, modification notices and license evidence remain archived. Historical multi-vehicle capture instructions describe the retired prototype.
+
+The single studio retains lazy loading, abort and context-loss handling, the elapsed-time reveal and its timeline-endpoint regression, reversible scroll chapters, inspection, configuration, adaptive graphics and credited PNG export. Cleanup disposes shared geometry once. The packaged CarConcept SHA-256 still matches its Phase 3 license record.
+
+Lint, strict TypeScript, 14 unit tests, the production build and 36 Playwright tests with two workers passed. Vite retains the existing studio chunk size advisory. Independent code and visual review passed on the production build, including desktop configured paint, mobile fallback and a credited 3:2 PNG. Human acceptance is pending. Record the results of the [Phase 10 manual checks](testing.md#phase-10-manual-acceptance) here.

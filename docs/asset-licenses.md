@@ -23,4 +23,35 @@ The distributed GLB is 6,754,016 bytes (6.75 MB), SHA-256 `bc8a59f3a0d5e88239021
 
 ## Photography exports
 
-VELOCITY photographs retain a visible Car Concept creator, copyright, license and adaptation credit. The PNG Description (iTXt) embeds the complete distributed CREDITS.txt, including the source URL, CC BY 4.0 link and full modification notice. Successful export requires the local credit file. The browser downloads the image locally.
+CarConcept photographs retain a visible Car Concept creator, copyright, license and adaptation credit. The PNG Description (iTXt) embeds the complete distributed CREDITS.txt, including the source URL, CC BY 4.0 link and full modification notice. Successful export requires the local credit file. The browser downloads the image locally.
+
+## Archived Phase 10 Touring clearance (2026-11-30)
+
+Touring was removed when the single-vehicle scope was approved. The paths and measurements below describe the retired prototype.
+
+| Asset and local path | Creator and source | License evidence | Use and restrictions | Credit | Review |
+| --- | --- | --- | --- | --- | --- |
+| Touring derivative and its studio rendering, `public/models/touring.glb` and `public/models/touring.webp` | Kenney, sedan from [Car Kit 3.1](https://kenney.nl/assets/car-kit) | [License supplied inside the official archive](licenses/Kenney-Car-Kit-2026-11-30.txt), [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) | Modification, downloadable web redistribution, commercial display and exported photographs permitted. CC0 does not grant trademark rights. | Optional Kenney credit in the [archived notice](licenses/Touring-adaptation.txt), showroom and photographs | Cleared for the generic sedan derivative |
+
+The official ZIP contains a generic, stylized sedan. Review of the publisher preview, source geometry, UV assignments and shared color palette found no manufacturer identity, logos, sponsor decals or branded lettering on this sedan. Its broad body panels, simple windows, rectangular lamps and plain wheels depict no identified production model. The derivative uses only the mesh geometry and showroom materials. The publisher's sedan GLB has SHA-256 `b532ea7d2c59f7f6b22b138cf1955218a2c1898f1cea932af4d3fd563c3959b7`.
+
+The distributed Touring GLB is 70,964 bytes, SHA-256 `a0d5e0c5331eba6dbdfdd72373ff34c394fb96b3e3ef72e540d3ec4deae870f3`. It uses the same archive's sedan OBJ positions and normals, partitioned by their source palette coordinates into 14 mesh nodes with seven local materials. Its 2,032 source triangles include seven zero-area triangles. The resulting file has no images, external buffers or decoder dependencies. Its length is 4.5 m, with its nose facing +X and its near side facing +Z.
+
+The adapted front lenses use a warm amber material so the near lamp remains identifiable against the Alpine white body.
+
+Kenney explicitly permits commercial use and optional plain-text credit; its logo is reserved for the publisher's official projects. The derivative and exported photographs use the name only for creator attribution. [Publisher usage guidance](https://kenney.nl/support)
+
+## Innerscene candidate rights review (2026-12-01)
+
+Each first-party listing identifies Innerscene as the original source, describes the design as unbranded and dedicates the downloadable GLB to CC0. The publisher names no earlier repository, vehicle manufacturer or separate texture author. These are the publisher's provenance statements.
+
+| Candidate and original listing | Listed publication | Publisher's stated license |
+| --- | --- | --- |
+| [Front-engine grand tourer coupe](https://www.innerscene.com/tools/library/3d-parts/generic-front-engine-grand-tourer-coupe-9a08f635) | 2026-10-22 | CC0 1.0 Universal |
+| [Mid-engine supercar](https://www.innerscene.com/tools/library/3d-parts/generic-mid-engine-supercar-73f252c5) | 2026-10-30 | CC0 1.0 Universal |
+| [1990s Japanese-style sports coupe](https://www.innerscene.com/tools/library/3d-parts/generic-1990s-japanese-style-sports-coupe-ace64592) | 2026-10-22 | CC0 1.0 Universal |
+
+The 2026-09-24 library agreement requires contributors to hold rights to the parts they release, including textures and brand artwork. The published permission covers modified GLB downloads, commercial showroom display, fallback images and visitors' exported PNGs. Attribution is optional. The five-year listing period governs hosting. The dedication continues for downloaded copies. [Innerscene library terms](https://www.innerscene.com/tools/library/terms)
+
+CC0 reserves trademark and patent rights. Innerscene's description supports original authorship, but supplies no separate manufacturer endorsement or third-party release. The project therefore checks each actual file and its rendered bodywork, glass, wheel centers, tire sidewalls and lamps for identifiable brands or vehicle designs before integration. [CC0 legal code, sections 1–4](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) · [Candidate and visual decisions](replacement-research.md)
+The experimental Grand Touring derivative retains the CarConcept CC BY 4.0 grant. Independent review verified its embedded attribution, source and both modification notices. [Experiment credits](../experiments/grand-touring/CREDITS.txt) · [Showroom evidence](reviews/phase-10-grand-touring/README.md)

@@ -19,14 +19,16 @@ import { createGraphics, profiles } from './graphics'
 extend({ DirectionalLight, Mesh, MeshStandardMaterial, PlaneGeometry })
 
 function releaseModel(model: Object3D) {
+  const geometries = new Set<Mesh['geometry']>()
   const materials = new Set<Material>()
   const textures = new Set<Texture>()
   model.traverse(object => {
     if (object instanceof Mesh) {
-      object.geometry.dispose()
+      geometries.add(object.geometry)
       for (const material of [object.material].flat()) materials.add(material)
     }
   })
+  for (const geometry of geometries) geometry.dispose()
   for (const material of materials) {
     for (const value of Object.values(material)) {
       if (value instanceof Texture) textures.add(value)
@@ -91,6 +93,7 @@ function storyShots(model: Object3D, bounds: Box3) {
 }
 
 export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, report: (state: StageState) => void, skip?: AbortSignal, story?: StoryProgress, controls?: VisitorControls, graphics = createGraphics()) {
+  if (lifetime.aborted) return
   const canvas = document.createElement('canvas')
   canvas.setAttribute('role', 'img')
   canvas.setAttribute('aria-label', 'Three-quarter studio view of the vehicle')
@@ -147,6 +150,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     const response = await fetch('/models/vehicle.glb', { signal: session.signal })
     if (!response.ok) throw new Error('Vehicle unavailable')
     const data = await response.arrayBuffer()
+    session.signal.throwIfAborted()
     const gltf = await new GLTFLoader().parseAsync(data, '/models/')
     model = gltf.scene
     if (session.signal.aborted) {
@@ -266,7 +270,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
               const shot = reveal
               let started: number | undefined
               const advance = () => {
-                if (session.signal.aborted) return
+                // Eased camera progress may reach 1 before the timeline completes.
+                if (session.signal.aborted || reveal !== shot || shot.progress() === 1) return
                 const now = performance.now()
                 if (started === undefined) {
                   // The first GPU submission can block before the browser presents it.

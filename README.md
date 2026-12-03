@@ -1,8 +1,8 @@
 # VELOCITY
 
-VELOCITY is a cinematic 3D automotive showroom. Visitors will explore a vehicle under studio lighting, configure its appearance, and frame a photograph.
+VELOCITY is a premium single-vehicle showroom for CarConcept. Follow the cinematic reveal and scroll story, inspect the bodywork, choose a paint and finish, and export a credited studio photograph.
 
-**Current phase 9 — Photography mode.** Choose Inspect vehicle, then Photography mode to compose and download a local PNG of the configured CarConcept. The export carries the model credits and license.
+**Phase 10 — Single-vehicle scope revision.** Human acceptance is pending. The collection studies are archived in the [research record](docs/replacement-research.md).
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 9 checklist](docs/testing.md#phase-9-manual-acceptance).
+Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 10 checklist](docs/testing.md#phase-10-manual-acceptance).
 
 | To understand | Read |
 | --- | --- |

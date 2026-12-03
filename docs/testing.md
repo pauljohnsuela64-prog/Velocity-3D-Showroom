@@ -8,7 +8,7 @@ For executable phases, run the production build, TypeScript checks and relevant 
 | --- | --- | --- |
 | Shell and controls | Browser smoke test and keyboard navigation | Phone and desktop layout, zoom, focus order and screen reader labels |
 | Viewer and motion | Fallback on renderer failure, skip and reduced-motion paths | Camera interruption, reversed scrolling, lighting and GPU frame time on a named device |
-| Configuration and collection | Valid selections, material mapping and model switch | Visible finish matches text and stale selections clear |
+| CarConcept configuration | Valid selections, material mapping and reset | Visible finish matches the configuration summary |
 | Photography and release | Export completes and published smoke test passes | Inspect downloaded image, credits and capture permissions |
 
 For each phase, an independent reviewer checks the actual diff and acceptance evidence. Resolve findings and rerun affected checks. A human exercises the phase demonstration, records a dated pass or failure and authorizes the next phase separately. Keep failed or unavailable checks visible. Publication requires explicit human direction.
@@ -96,3 +96,14 @@ For each phase, an independent reviewer checks the actual diff and acceptance ev
 4. Change the photo angle, then leave with Escape or Exit photography. Verify the prior inspection angle and zoom return. Exit inspection, use the story links and check camera handoff and paint.
 5. Exercise reduced motion and different graphics settings. Stop moving and confirm idle drawing stops. Try an export with the model blocked or context lost, and interrupt a pending export by leaving photography. Check that no fallback still or canceled image downloads.
 6. Record browser, device, graphics setting, dimensions, file size, download time and acceptance decision in progress.
+
+## Phase 10 manual acceptance
+
+1. Open the production preview on desktop and at 320 px. Confirm CarConcept appears, the page fits, and Exterior specification opens directly with paint and finish controls. Follow the page by keyboard.
+2. Watch the reveal, then reload and skip it. Follow the wheel and headlamp chapters in both directions. With reduced motion enabled, confirm navigation reaches the same details.
+3. Enter inspection. Rotate using mouse, touch or keyboard, try zoom limits, select each hotspot and reset. Exit and check that scrolling controls the camera again.
+4. Choose Atlantic blue and Satin. Check the paint against the summary and inspect the glass, wheels and lamps. Switch graphics quality, resize and verify the selection persists. Reset to Champagne and Factory gloss.
+5. Enter photography from a recognizable angle. Change the aspect ratio and guides, export a PNG and inspect its crop, visible creator credit and embedded license notice. Exit and verify the prior inspection angle returns.
+6. Block vehicle.glb and reload. Check the CarConcept still, status and credits. Repeat with WebGL unavailable or context lost. Confirm live inspection and capture are unavailable. Restore rendering and let the stage settle: drawing should return to idle.
+
+Record the browser, device, viewport and pass or failure in the progress record.
