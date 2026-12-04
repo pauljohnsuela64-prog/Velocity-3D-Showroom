@@ -1,6 +1,5 @@
 import gsap from 'gsap'
 import { createRoot, extend } from '@react-three/fiber'
-import { Environment } from '@react-three/drei/core/Environment'
 import {
   Box3, Color, DirectionalLight, Fog, Material, Mesh, MeshStandardMaterial,
   Object3D, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, Texture,
@@ -106,6 +105,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
   }
   host.append(canvas)
   const session = new AbortController()
+  const scene = new Scene()
   let model: Object3D | undefined
   let environment: WebGLRenderTarget | undefined
   let root: ReturnType<typeof createRoot> | undefined
@@ -132,6 +132,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     controls?.setActive(false)
     reveal?.kill()
     observer?.disconnect()
+    // The PMREM render target owns this texture, including during Fiber teardown.
+    scene.environment = null
     root?.unmount()
     environment?.dispose()
     if (model) releaseModel(model)
@@ -162,7 +164,6 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     })
     const bounds = new Box3().setFromObject(model, true)
     const camera = new PerspectiveCamera(32, 1, 0.1, 100)
-    const scene = new Scene()
     scene.background = new Color('#191b1e')
     scene.fog = new Fog('#191b1e', 7, 21)
     const room = new RoomEnvironment()
@@ -173,6 +174,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       generator.dispose()
       room.dispose()
     }
+    scene.environment = environment.texture
+    scene.environmentRotation.set(0, -0.28, 0)
     const size = host.getBoundingClientRect()
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     const shots = storyShots(model, bounds)
@@ -245,7 +248,6 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       })
     }
     const store = root.render(<>
-      <Environment map={environment.texture} environmentIntensity={scene.environmentIntensity} environmentRotation={[0, -0.28, 0]} />
       <directionalLight ref={node => { light = node }} position={[2, 6, 3.5]} intensity={2.05} color="#ffefd9" castShadow
         shadow-autoUpdate={false} shadow-needsUpdate={true}
         shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-normalBias={0.015} />

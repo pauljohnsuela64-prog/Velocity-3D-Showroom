@@ -1,6 +1,6 @@
 # Planned architecture
 
-Phase 3 loads the studio module when its container approaches the viewport. Three.js parses a local GLB and builds a filtered room environment for reflections. React Three Fiber owns the on-demand render loop and Drei applies the environment. A directional light casts a 1024 px shadow map onto the floor. The camera fits the vehicle bounds again on resize, and pixel ratio is capped at 1.5.
+Phase 3 loads the studio module when its container approaches the viewport. Three.js parses a local GLB and builds a filtered room environment for reflections. React Three Fiber owns the on-demand render loop. The scene directly references the texture produced by the Three.js PMREM render target and applies the studio rotation. Teardown clears that reference before unmounting and disposes the target. A directional light casts a 1024 px shadow map onto the floor. The camera fits the vehicle bounds again on resize, and pixel ratio is capped at 1.5.
 
 The HTML stage owns the loading announcement, credits and fallback image. Leaving the stage component aborts the request, disconnects observers and releases scene resources. After context loss the stage switches to the still image. Reloading starts a new graphics session.
 
@@ -8,7 +8,7 @@ The HTML stage owns the loading announcement, credits and fallback image. Leavin
 | --- | --- |
 | Phase 1 · React, TypeScript, Vite, Tailwind | Render the semantic page shell and build static files with basic color tokens. ESLint and TypeScript check source. Vitest and React Testing Library verify shell markup, and Playwright exercises the production build in Chromium. GitHub Actions runs the same checks after authorized publication. |
 | Phase 2 · Visual design system | Extend the Tailwind foundation with shared design tokens, component states and responsive patterns. |
-| Phase 3 · Three.js, React Three Fiber, Drei | Three.js draws the scene. React Three Fiber connects it to React. Use Drei helpers where a scene requirement calls for one. |
+| Phase 3 · Three.js, React Three Fiber, Drei | Three.js draws the scene. React Three Fiber connects it to React. Phase 12 retired the generic Drei environment loader because the studio generates its reflections locally. |
 | Phases 4–5 · GSAP | Own the cinematic timeline and scroll choreography. |
 | Phase 7 · Zustand | Share durable selections between controls, scene and summary when configuration spans those consumers. |
 | Phase 13 · Vercel | Serve the approved static build after verifying hosting terms and deployment triggers. |

@@ -21,5 +21,7 @@ it('renders the showroom with labeled landmarks and a skip link', () => {
   expect(screen.getByRole('banner')).toBeTruthy()
   const main = screen.getByRole('main')
   expect(screen.getByRole('heading', { level: 1, name: 'VELOCITY' })).toBeTruthy()
-  expect(screen.getByRole('link', { name: 'Skip to content' }).getAttribute('href')).toBe('#' + main.id)
+  const skipLink = screen.getByRole('link', { name: 'Skip to content' })
+  expect(skipLink.getAttribute('href')).toBe('#' + main.id)
+  expect(skipLink.getAttribute('tabindex')).toBe('0')
 })

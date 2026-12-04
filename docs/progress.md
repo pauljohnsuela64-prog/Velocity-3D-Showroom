@@ -13,8 +13,9 @@
 | 2026-11-29 | 8 · Performance experience | Complete | PR #9 merged at `5462f0e`, CI run 46254320929 passed and the PR records eight passed manual checks. |
 | 2026-11-30 | 9 · Photography mode | Complete | PR #10 merged at `8eda76f`, CI run 46356906637 passed and the PR records eight passed manual checks. |
 | 2026-12-03 | 10 · Single-vehicle showroom consolidation | Complete | PR #11 merged at 6e81bd9. CI run 47103017144 succeeded and the PR records eight passed manual acceptance checks. |
-| 2026-12-04 | 11 · Motion and visual polish | Awaiting human acceptance | Local verification and independent review passed. |
-| — | 12–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-12-04 | 11 · Motion and visual polish | Complete | PR #12 merged at 0a3c161. CI run 47275315835 passed on the PR head and eight manual acceptance checks passed. |
+| 2026-12-04 | 12 · Optimization and testing | Awaiting human acceptance | Automated verification and independent performance, code and visual review passed. |
+| — | 13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -203,10 +204,26 @@ Lint, strict TypeScript, 14 unit tests, the production build and 36 Playwright t
 
 The hero title settles at 680 ms, while the vehicle still begins its 1.45 s reveal on the first rendered frame. The wheel and lamp chapters now follow a shallow curved camera path. A darker floor and rotated studio reflection define the roof and fenders. The fallback was recaptured from the lit CarConcept. The paint swatch doubles as the native radio, and photography gives Export PNG a distinct primary action.
 
-Independent code review checked camera ownership, exact shot endpoints, timeline cleanup, forced colors and demand rendering. Independent visual and motion review compared settled desktop and phone screenshots and decoded recordings of forward and reverse travel. A 320 � 568 keyboard retest exposed a sticky photography toolbar covering the focused Champagne swatch. The mobile stage now releases pinning during inspection and configurator focus. The regression checks the actual element under the focused swatch.
+Independent code review checked camera ownership, exact shot endpoints, timeline cleanup, forced colors and demand rendering. Independent visual and motion review compared settled desktop and phone screenshots and decoded recordings of forward and reverse travel. A 320 × 568 keyboard retest exposed a sticky photography toolbar covering the focused Champagne swatch. The mobile stage now releases pinning during inspection and configurator focus. The regression checks the actual element under the focused swatch.
 
 The [comparison gallery](reviews/phase-11/README.md) records the software renderer, drawing buffers and reveal measurements. Vite retains its studio chunk size advisory. Physical GPU performance and final art direction remain for [human acceptance](testing.md#phase-11-manual-acceptance).
 
 **Proposed learning note.** Compute a camera pose from the current scroll position. A curved offset that reaches zero at each end adds movement between shots while preserving the exact framing when a visitor scrolls back. For keyboard controls near a sticky panel, test which element is under the focused control as well as which element owns focus.
 
-Local verification on 2026-12-04 passed lint, strict TypeScript, 14 unit tests, the production build and all 37 Chromium tests with two workers. Ten timing-sensitive scenarios passed three times each with two workers (30/30). The software-rendered orbit benchmark returned to zero idle draws. Phase 11 remains open for manual acceptance.
+Local verification on 2026-12-04 passed lint, strict TypeScript, 14 unit tests, the production build and all 37 Chromium tests with two workers. Ten timing-sensitive scenarios passed three times each with two workers (30/30). The software-rendered orbit benchmark returned to zero idle draws. PR #12 subsequently recorded eight passed manual checks and closed Phase 11.
+
+## Phase 12 optimization and testing
+
+The starting point was clean main at 0a3c161. PR #12 records eight passed human checks and CI run 47275315835 succeeded at the PR head. The original production build was frozen before source changes. The [benchmark report](reviews/phase-12/README.md) compares three cold browser contexts per viewport per build.
+
+The studio generated its reflection texture locally but bundled a loader capable of decoding external environment files. Assigning the same texture and rotation directly to the Three.js scene removes the unused loader. Teardown clears the scene reference before the owning render target is disposed. Changing paint or resizing after context loss is now covered by a regression that checks the canvas has been removed and WebGL drawing has stopped.
+
+The studio saved 22,687 gzip bytes. The settled before-and-after screenshots matched byte for byte at both tested viewports. The 6,754,016-byte CarConcept GLB still matches the hash in the asset register. The remaining 805 kB minified studio chunk contains the lazy-loaded rendering engine. The measured gain comes from shipping less executable code. The Vite advisory remains visible.
+
+The original lockfile contained cross-spawn 7.0.6, flagged for Windows command and argument injection. Removing Drei and updating the lockfile leaves cross-spawn 7.1.2 under ESLint. Both the full and production npm audits returned zero known vulnerabilities on December 4, 2026. [Command advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) and [argument advisory](https://github.com/advisories/GHSA-m6qr-m48x-3xhh).
+
+**Proposed learning note.** Measure what a helper imports as well as what the application calls. A generated texture can go straight onto the scene. Comparing transferred bytes, rendered images and idle draw counts separately shows whether the saving came at a visual or runtime cost.
+
+Clean lockfile installation, lint, strict TypeScript, 14 unit tests and the production build passed. All 37 Chromium tests passed with two workers on the final skip-link build. Thirteen timing-sensitive scenarios also passed twice each with two workers on the renderer change before the final keyboard correction. The [independent browser review](reviews/phase-12/compatibility.md) identified and verified a WebKit keyboard fix, then passed production smoke checks in Chromium, Chrome, Edge, Firefox and WebKit on Windows.
+
+Phase 12 awaits [manual acceptance](testing.md#phase-12-manual-acceptance). Physical GPU and iOS Safari measurements, assistive-technology checks with a screen reader, and human visual sign-off remain open. The available traces cover a local production preview and software-rendered Chromium. Phase 13 requires separate authorization.
