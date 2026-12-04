@@ -19,12 +19,12 @@ export default function App() {
     if (!window.matchMedia) return
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (preference.matches) return
-    const timeline = gsap.timeline({ defaults: { ease: 'power2.out' } })
-      .from('.eyebrow', { opacity: 0.55, y: 5, duration: 0.32 })
-      .from('#showroom-title', { opacity: 0.55, yPercent: 14, duration: 0.68 }, 0.06)
+    const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.eyebrow', { opacity: 0.64, y: 4, duration: 0.28 })
+      .from('#showroom-title', { opacity: 0.72, yPercent: 8, duration: 0.64 }, 0.04)
       .from('.hero-description, .hero-copy .button-link', {
-        opacity: 0.7, y: 8, duration: 0.4, stagger: 0.08,
-      }, 0.18)
+        opacity: 0.76, y: 6, duration: 0.36, stagger: 0.07,
+      }, 0.15)
     const settle = () => { timeline.progress(1) }
     preference.addEventListener('change', settle)
     window.addEventListener('hashchange', settle)
@@ -64,7 +64,7 @@ export default function App() {
       })
       for (const chapter of [wheelChapter, lampChapter]) {
         gsap.from(chapter.querySelector('.chapter-copy'), {
-          opacity: 0.72, y: 12, ease: 'none',
+          opacity: 0.80, y: 8, ease: 'none',
           scrollTrigger: { trigger: chapter, start: 'top bottom', end: 'top 72%', scrub: true },
         })
       }

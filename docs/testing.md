@@ -107,3 +107,14 @@ For each phase, an independent reviewer checks the actual diff and acceptance ev
 6. Block vehicle.glb and reload. Check the CarConcept still, status and credits. Repeat with WebGL unavailable or context lost. Confirm live inspection and capture are unavailable. Restore rendering and let the stage settle: drawing should return to idle.
 
 Record the browser, device, viewport and pass or failure in the progress record.
+
+## Phase 11 manual acceptance
+
+1. Open the production preview at 1440 × 900 and 390 × 844. Reload, then skip the reveal on a second visit. Check that both entrances land on the same composition, with readable text and working navigation throughout.
+2. Scroll to the wheel, then the headlamp. Reverse partway, jump between chapter links and resize during travel. Inspect the roof reflection, wheel framing and return to the overview.
+3. Enable reduced motion while the reveal or story is active. Check the settled vehicle, ordinary document scrolling and keyboard focus. Restore normal motion and enter inspection.
+4. At 320 × 568 open photography and tab from Export PNG into paint. Confirm the focused swatch stays visible and the page scrolls under keyboard and touch input. Check paint selection, finish, reset and focus indicators.
+5. Change the camera and paint, choose a photo ratio, toggle guides and export. Inspect the PNG crop, paint and credits. Exit photography and confirm the inspection view returns.
+6. Throttle or block the GLB, then test context loss. Inspect the status, fallback lighting and credits. Restore the scene, leave it settled and verify drawing stops.
+
+Record device, browser, viewport and results in the progress record. To run a production preview in Git Bash, use `npm run build && npm run preview`.

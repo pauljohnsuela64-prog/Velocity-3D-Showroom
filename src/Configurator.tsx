@@ -6,8 +6,8 @@ export function Configurator() {
     <h2 id="configuration-title">Exterior specification</h2>
     <fieldset><legend>Body paint</legend>
       <div className="options">{Object.entries(paints).map(([id, option]) =>
-        <label key={id}><input type="radio" name="paint" checked={paint === id} onChange={() => selectPaint(id)} />
-          <i aria-hidden="true" style={{ background: option.swatch }} />{option.label}</label>)}</div>
+        <label key={id}><input className="paint-swatch" style={{ backgroundColor: option.swatch }} type="radio" name="paint" checked={paint === id} onChange={() => selectPaint(id)} />
+          {option.label}</label>)}</div>
     </fieldset>
     <fieldset><legend>Finish</legend>
       <div className="options">{Object.entries(finishes).map(([id, option]) =>

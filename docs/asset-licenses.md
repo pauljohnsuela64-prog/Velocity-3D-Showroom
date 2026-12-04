@@ -11,7 +11,7 @@ Before import, record a row with the actual source and retain a dated copy of th
 
 ## Phase 3 vehicle clearance (2026-11-27)
 
-The 26,624-byte fallback at `public/models/vehicle.webp` is a Chromium render of the adapted vehicle under the project's studio lighting. The same model attribution and license notice are available beside both views. The final adaptation removes non-lamp emission left behind by the original emissive textures and adjusts metal response on the rims, brakes and discs.
+The 34,288-byte Phase 11 fallback (1103 × 826) at `public/models/vehicle.webp` is a Chromium render of the adapted vehicle under the project's studio lighting. The same model attribution and license notice are available beside both views. The final adaptation removes non-lamp emission left behind by the original emissive textures and adjusts metal response on the rims, brakes and discs.
 
 | Asset and local path | Creator and source | License evidence | Use and restrictions | Credit | Review |
 | --- | --- | --- | --- | --- | --- |
