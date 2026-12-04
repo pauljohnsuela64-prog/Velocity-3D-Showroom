@@ -12,8 +12,9 @@
 | 2026-11-29 | 7 · Vehicle configurator | Complete | PR #8 merged at `4553ac9`, CI run 46237065176 passed, and the PR records eight passed manual checks. |
 | 2026-11-29 | 8 · Performance experience | Complete | PR #9 merged at `5462f0e`, CI run 46254320929 passed and the PR records eight passed manual checks. |
 | 2026-11-30 | 9 · Photography mode | Complete | PR #10 merged at `8eda76f`, CI run 46356906637 passed and the PR records eight passed manual checks. |
-| 2026-12-03 | 10 · Single-vehicle showroom consolidation | Awaiting human acceptance | Approved scope revision. See the final handoff below. |
-| — | 11–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-12-03 | 10 · Single-vehicle showroom consolidation | Complete | PR #11 merged at 6e81bd9. CI run 47103017144 succeeded and the PR records eight passed manual acceptance checks. |
+| 2026-12-04 | 11 · Motion and visual polish | Awaiting human acceptance | Local verification and independent review passed. |
+| — | 12–13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
 
 ## Phase 0 handoff
 
@@ -196,4 +197,16 @@ The human approved CarConcept as the sole production vehicle and discontinued co
 
 The single studio retains lazy loading, abort and context-loss handling, the elapsed-time reveal and its timeline-endpoint regression, reversible scroll chapters, inspection, configuration, adaptive graphics and credited PNG export. Cleanup disposes shared geometry once. The packaged CarConcept SHA-256 still matches its Phase 3 license record.
 
-Lint, strict TypeScript, 14 unit tests, the production build and 36 Playwright tests with two workers passed. Vite retains the existing studio chunk size advisory. Independent code and visual review passed on the production build, including desktop configured paint, mobile fallback and a credited 3:2 PNG. Human acceptance is pending. Record the results of the [Phase 10 manual checks](testing.md#phase-10-manual-acceptance) here.
+Lint, strict TypeScript, 14 unit tests, the production build and 36 Playwright tests with two workers passed. Vite retains the existing studio chunk size advisory. Independent code and visual review passed on the production build, including desktop configured paint, mobile fallback and a credited 3:2 PNG. PR #11 records eight passed manual checks. The merge and successful CI close Phase 10.
+
+## Phase 11 motion and visual polish
+
+The hero title settles at 680 ms, while the vehicle still begins its 1.45 s reveal on the first rendered frame. The wheel and lamp chapters now follow a shallow curved camera path. A darker floor and rotated studio reflection define the roof and fenders. The fallback was recaptured from the lit CarConcept. The paint swatch doubles as the native radio, and photography gives Export PNG a distinct primary action.
+
+Independent code review checked camera ownership, exact shot endpoints, timeline cleanup, forced colors and demand rendering. Independent visual and motion review compared settled desktop and phone screenshots and decoded recordings of forward and reverse travel. A 320 � 568 keyboard retest exposed a sticky photography toolbar covering the focused Champagne swatch. The mobile stage now releases pinning during inspection and configurator focus. The regression checks the actual element under the focused swatch.
+
+The [comparison gallery](reviews/phase-11/README.md) records the software renderer, drawing buffers and reveal measurements. Vite retains its studio chunk size advisory. Physical GPU performance and final art direction remain for [human acceptance](testing.md#phase-11-manual-acceptance).
+
+**Proposed learning note.** Compute a camera pose from the current scroll position. A curved offset that reaches zero at each end adds movement between shots while preserving the exact framing when a visitor scrolls back. For keyboard controls near a sticky panel, test which element is under the focused control as well as which element owns focus.
+
+Local verification on 2026-12-04 passed lint, strict TypeScript, 14 unit tests, the production build and all 37 Chromium tests with two workers. Ten timing-sensitive scenarios passed three times each with two workers (30/30). The software-rendered orbit benchmark returned to zero idle draws. Phase 11 remains open for manual acceptance.

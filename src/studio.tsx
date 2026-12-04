@@ -44,7 +44,7 @@ function releaseModel(model: Object3D) {
 // Project the eight corners onto the camera axes, leaving a margin on every edge.
 function frame(camera: PerspectiveCamera, box: Box3, aspect: number, progress: number, viewDirection?: Vector3) {
   const center = box.getCenter(new Vector3())
-  const direction = viewDirection ?? new Vector3(0.7 + 0.32 * (1 - progress), 0.32 - 0.06 * (1 - progress), 1)
+  const direction = viewDirection ?? new Vector3(0.7 + 0.38 * (1 - progress), 0.32 - 0.12 * (1 - progress), 1)
   direction.normalize()
   const right = new Vector3().crossVectors(camera.up, direction).normalize()
   const up = new Vector3().crossVectors(direction, right)
@@ -86,9 +86,9 @@ function storyShots(model: Object3D, bounds: Box3) {
   wheelMarker.z = wheelBox.max.z
   const lampMarker = lampBox.getCenter(new Vector3())
   return [
-    { box: bounds, direction: new Vector3(0.7, 0.32, 1), light: 0.95 },
-    { box: wheelBox.expandByScalar(wheelHeight * 0.25), direction: new Vector3(0.22, 0.18, 1), light: 0.78, marker: wheelMarker },
-    { box: lampBox.expandByScalar(wheelHeight * 0.42), direction: new Vector3(1, 0.48, 0.75), light: 1.13, marker: lampMarker },
+    { box: bounds, direction: new Vector3(0.7, 0.32, 1), light: 1.02 },
+    { box: wheelBox.expandByScalar(wheelHeight * 0.25), direction: new Vector3(0.22, 0.18, 1), light: 0.90, marker: wheelMarker },
+    { box: lampBox.expandByScalar(wheelHeight * 0.42), direction: new Vector3(1, 0.48, 0.75), light: 1.08, marker: lampMarker },
   ] as const
 }
 
@@ -163,8 +163,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
     const bounds = new Box3().setFromObject(model, true)
     const camera = new PerspectiveCamera(32, 1, 0.1, 100)
     const scene = new Scene()
-    scene.background = new Color('#292a2d')
-    scene.fog = new Fog('#292a2d', 9, 23)
+    scene.background = new Color('#191b1e')
+    scene.fog = new Fog('#191b1e', 7, 21)
     const room = new RoomEnvironment()
     const generator = new PMREMGenerator(gl)
     try {
@@ -213,7 +213,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       if (canvas.getAttribute('aria-label') !== description) canvas.setAttribute('aria-label', description)
       if (position === 0) {
         frame(camera, bounds, aspect, motion.progress)
-        scene.environmentIntensity = 0.42 + 0.53 * motion.progress
+        scene.environmentIntensity = 0.50 + (shots[0].light - 0.50) * motion.progress
         return
       }
       const [from, to] = position <= 0.5 ? [shots[0], shots[1]] : [shots[1], shots[2]]
@@ -222,6 +222,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       target.min.copy(from.box.min).lerp(to.box.min, mix)
       target.max.copy(from.box.max).lerp(to.box.max, mix)
       direction.copy(from.direction).lerp(to.direction, mix)
+      // Lift gently over the arch between chapters while keeping both endpoints exact.
+      direction.y += 0.075 * 4 * mix * (1 - mix)
       frame(camera, target, aspect, 1, direction)
       scene.environmentIntensity = from.light + (to.light - from.light) * mix
     }
@@ -243,8 +245,8 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
       })
     }
     const store = root.render(<>
-      <Environment map={environment.texture} environmentIntensity={scene.environmentIntensity} />
-      <directionalLight ref={node => { light = node }} position={[3, 6, 2]} intensity={2.4} color="#fff2d9" castShadow
+      <Environment map={environment.texture} environmentIntensity={scene.environmentIntensity} environmentRotation={[0, -0.28, 0]} />
+      <directionalLight ref={node => { light = node }} position={[2, 6, 3.5]} intensity={2.05} color="#ffefd9" castShadow
         shadow-autoUpdate={false} shadow-needsUpdate={true}
         shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-normalBias={0.015} />
       <primitive object={model} />
@@ -286,7 +288,7 @@ export async function mountStudio(host: HTMLElement, lifetime: AbortSignal, repo
           }
         }}>
         <planeGeometry args={[100, 100]} />
-        <meshStandardMaterial color="#333438" roughness={0.84} />
+        <meshStandardMaterial color="#1d1e22" roughness={0.94} />
       </mesh>
     </>)
     releasePaint = bindBodyPaint(model, () => store.getState().invalidate())

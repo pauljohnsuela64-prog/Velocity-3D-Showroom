@@ -184,3 +184,21 @@ for (const cause of ['exit', 'context loss'] as const) {
     expect(await page.locator('html').getAttribute('data-downloaded')).toBeNull()
   })
 }
+
+test('a keyboard user can reach unobstructed paint controls below mobile photography', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Inspect vehicle' }).click()
+  await page.getByRole('button', { name: 'Photography mode' }).click()
+  await page.getByRole('button', { name: 'Export PNG' }).focus()
+  const paint = page.getByRole('radio', { name: 'Champagne' })
+  for (let tab = 0; tab < 8 && !await paint.evaluate(el => el === document.activeElement); tab++) {
+    await page.keyboard.press('Tab')
+  }
+  await expect(paint).toBeFocused()
+  await expect.poll(() => paint.evaluate(el => {
+    const bounds = el.getBoundingClientRect()
+    return document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2) === el
+  })).toBe(true)
+})
