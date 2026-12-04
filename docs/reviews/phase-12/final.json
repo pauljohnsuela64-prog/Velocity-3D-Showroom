@@ -1,0 +1,706 @@
+{
+  "browser": "159.0.8154.6",
+  "assets": {
+    "index-Boic9osT.js": {
+      "raw": 356317,
+      "gzip": 121692
+    },
+    "index-DCkVaVPv.css": {
+      "raw": 19396,
+      "gzip": 4997
+    },
+    "studio-XOcD0QPa.js": {
+      "raw": 805098,
+      "gzip": 215152
+    }
+  },
+  "samples": [
+    {
+      "trial": 1,
+      "name": "desktop",
+      "load": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "states": {
+          "loading": 242.29999995231628,
+          "revealing": 1211.7000000476837,
+          "ready": 3206.7000000476837
+        },
+        "firstContentfulPaint": 540,
+        "requests": [
+          {
+            "path": "/",
+            "transfer": 727,
+            "encoded": 427
+          },
+          {
+            "path": "/assets/index-Boic9osT.js",
+            "transfer": 121992,
+            "encoded": 121692
+          },
+          {
+            "path": "/assets/index-DCkVaVPv.css",
+            "transfer": 5297,
+            "encoded": 4997
+          },
+          {
+            "path": "/assets/studio-XOcD0QPa.js",
+            "transfer": 215452,
+            "encoded": 215152
+          },
+          {
+            "path": "/models/vehicle.glb",
+            "transfer": 6754316,
+            "encoded": 6754016
+          }
+        ],
+        "drawsThroughReady": 514
+      },
+      "orbit": {
+        "intervals": [
+          16.600000000000364,
+          16.699999999999818,
+          283.3000000000002,
+          16.800000000000182,
+          299.89999999999964,
+          333.39999999999964,
+          366.60000000000036,
+          316.60000000000036,
+          316.6999999999998,
+          316.6999999999998,
+          316.60000000000036,
+          316.6999999999989
+        ],
+        "draws": 1356,
+        "idle": 0,
+        "buffer": [
+          625,
+          468
+        ],
+        "allocated": {
+          "Buffer": {
+            "created": 333,
+            "deleted": 7
+          },
+          "Texture": {
+            "created": 11,
+            "deleted": 3
+          },
+          "Framebuffer": {
+            "created": 47,
+            "deleted": 7
+          },
+          "Renderbuffer": {
+            "created": 6,
+            "deleted": 6
+          },
+          "Program": {
+            "created": 12,
+            "deleted": 6
+          },
+          "VertexArray": {
+            "created": 226,
+            "deleted": 6
+          }
+        }
+      },
+      "afterLoss": {
+        "Buffer": {
+          "created": 333,
+          "deleted": 332
+        },
+        "Texture": {
+          "created": 11,
+          "deleted": 7
+        },
+        "Framebuffer": {
+          "created": 47,
+          "deleted": 44
+        },
+        "Renderbuffer": {
+          "created": 6,
+          "deleted": 6
+        },
+        "Program": {
+          "created": 12,
+          "deleted": 10
+        },
+        "VertexArray": {
+          "created": 226,
+          "deleted": 226
+        }
+      }
+    },
+    {
+      "trial": 1,
+      "name": "phone",
+      "load": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "states": {
+          "loading": 171.29999995231628,
+          "revealing": 979.2999999523163,
+          "ready": 3345.5999999046326
+        },
+        "firstContentfulPaint": 192,
+        "requests": [
+          {
+            "path": "/",
+            "transfer": 727,
+            "encoded": 427
+          },
+          {
+            "path": "/assets/index-Boic9osT.js",
+            "transfer": 121992,
+            "encoded": 121692
+          },
+          {
+            "path": "/assets/index-DCkVaVPv.css",
+            "transfer": 5297,
+            "encoded": 4997
+          },
+          {
+            "path": "/assets/studio-XOcD0QPa.js",
+            "transfer": 215452,
+            "encoded": 215152
+          },
+          {
+            "path": "/models/vehicle.glb",
+            "transfer": 6754316,
+            "encoded": 6754016
+          }
+        ],
+        "drawsThroughReady": 627
+      },
+      "orbit": {
+        "intervals": [
+          16.699999999999818,
+          16.600000000000364,
+          200,
+          200,
+          216.69999999999982,
+          16.699999999999818,
+          233.19999999999982,
+          233.40000000000055,
+          216.69999999999982,
+          216.60000000000036,
+          200,
+          233.29999999999927
+        ],
+        "draws": 1356,
+        "idle": 0,
+        "buffer": [
+          296,
+          166
+        ],
+        "allocated": {
+          "Buffer": {
+            "created": 333,
+            "deleted": 7
+          },
+          "Texture": {
+            "created": 11,
+            "deleted": 3
+          },
+          "Framebuffer": {
+            "created": 47,
+            "deleted": 7
+          },
+          "Renderbuffer": {
+            "created": 6,
+            "deleted": 6
+          },
+          "Program": {
+            "created": 12,
+            "deleted": 6
+          },
+          "VertexArray": {
+            "created": 226,
+            "deleted": 6
+          }
+        }
+      },
+      "afterLoss": {
+        "Buffer": {
+          "created": 333,
+          "deleted": 332
+        },
+        "Texture": {
+          "created": 11,
+          "deleted": 7
+        },
+        "Framebuffer": {
+          "created": 47,
+          "deleted": 44
+        },
+        "Renderbuffer": {
+          "created": 6,
+          "deleted": 6
+        },
+        "Program": {
+          "created": 12,
+          "deleted": 10
+        },
+        "VertexArray": {
+          "created": 226,
+          "deleted": 226
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "name": "desktop",
+      "load": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "states": {
+          "loading": 197,
+          "ready": 3233.0999999046326
+        },
+        "firstContentfulPaint": 224,
+        "requests": [
+          {
+            "path": "/",
+            "transfer": 727,
+            "encoded": 427
+          },
+          {
+            "path": "/assets/index-Boic9osT.js",
+            "transfer": 121992,
+            "encoded": 121692
+          },
+          {
+            "path": "/assets/index-DCkVaVPv.css",
+            "transfer": 5297,
+            "encoded": 4997
+          },
+          {
+            "path": "/assets/studio-XOcD0QPa.js",
+            "transfer": 215452,
+            "encoded": 215152
+          },
+          {
+            "path": "/models/vehicle.glb",
+            "transfer": 6754316,
+            "encoded": 6754016
+          }
+        ],
+        "drawsThroughReady": 514
+      },
+      "orbit": {
+        "intervals": [
+          16.600000000000364,
+          16.699999999999818,
+          266.6999999999998,
+          283.1999999999998,
+          16.699999999999818,
+          333.40000000000055,
+          316.59999999999945,
+          366.7000000000007,
+          350,
+          350,
+          333.1999999999998,
+          333.3000000000002
+        ],
+        "draws": 1356,
+        "idle": 0,
+        "buffer": [
+          625,
+          468
+        ],
+        "allocated": {
+          "Buffer": {
+            "created": 333,
+            "deleted": 7
+          },
+          "Texture": {
+            "created": 11,
+            "deleted": 3
+          },
+          "Framebuffer": {
+            "created": 47,
+            "deleted": 7
+          },
+          "Renderbuffer": {
+            "created": 6,
+            "deleted": 6
+          },
+          "Program": {
+            "created": 12,
+            "deleted": 6
+          },
+          "VertexArray": {
+            "created": 226,
+            "deleted": 6
+          }
+        }
+      },
+      "afterLoss": {
+        "Buffer": {
+          "created": 333,
+          "deleted": 332
+        },
+        "Texture": {
+          "created": 11,
+          "deleted": 7
+        },
+        "Framebuffer": {
+          "created": 47,
+          "deleted": 44
+        },
+        "Renderbuffer": {
+          "created": 6,
+          "deleted": 6
+        },
+        "Program": {
+          "created": 12,
+          "deleted": 10
+        },
+        "VertexArray": {
+          "created": 226,
+          "deleted": 226
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "name": "phone",
+      "load": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "states": {
+          "loading": 199.5,
+          "ready": 3131.0999999046326
+        },
+        "firstContentfulPaint": 228,
+        "requests": [
+          {
+            "path": "/",
+            "transfer": 727,
+            "encoded": 427
+          },
+          {
+            "path": "/assets/index-Boic9osT.js",
+            "transfer": 121992,
+            "encoded": 121692
+          },
+          {
+            "path": "/assets/index-DCkVaVPv.css",
+            "transfer": 5297,
+            "encoded": 4997
+          },
+          {
+            "path": "/assets/studio-XOcD0QPa.js",
+            "transfer": 215452,
+            "encoded": 215152
+          },
+          {
+            "path": "/models/vehicle.glb",
+            "transfer": 6754316,
+            "encoded": 6754016
+          }
+        ],
+        "drawsThroughReady": 514
+      },
+      "orbit": {
+        "intervals": [
+          16.699999999999818,
+          16.600000000000364,
+          216.69999999999982,
+          233.30000000000018,
+          233.30000000000018,
+          16.699999999999818,
+          250,
+          249.89999999999964,
+          233.40000000000055,
+          233.29999999999927,
+          250,
+          233.40000000000055
+        ],
+        "draws": 1356,
+        "idle": 0,
+        "buffer": [
+          296,
+          166
+        ],
+        "allocated": {
+          "Buffer": {
+            "created": 333,
+            "deleted": 7
+          },
+          "Texture": {
+            "created": 11,
+            "deleted": 3
+          },
+          "Framebuffer": {
+            "created": 47,
+            "deleted": 7
+          },
+          "Renderbuffer": {
+            "created": 6,
+            "deleted": 6
+          },
+          "Program": {
+            "created": 12,
+            "deleted": 6
+          },
+          "VertexArray": {
+            "created": 226,
+            "deleted": 6
+          }
+        }
+      },
+      "afterLoss": {
+        "Buffer": {
+          "created": 333,
+          "deleted": 332
+        },
+        "Texture": {
+          "created": 11,
+          "deleted": 7
+        },
+        "Framebuffer": {
+          "created": 47,
+          "deleted": 44
+        },
+        "Renderbuffer": {
+          "created": 6,
+          "deleted": 6
+        },
+        "Program": {
+          "created": 12,
+          "deleted": 10
+        },
+        "VertexArray": {
+          "created": 226,
+          "deleted": 226
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "name": "desktop",
+      "load": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "states": {
+          "loading": 205.70000004768372,
+          "ready": 3104.2999999523163
+        },
+        "firstContentfulPaint": 248,
+        "requests": [
+          {
+            "path": "/",
+            "transfer": 727,
+            "encoded": 427
+          },
+          {
+            "path": "/assets/index-Boic9osT.js",
+            "transfer": 121992,
+            "encoded": 121692
+          },
+          {
+            "path": "/assets/index-DCkVaVPv.css",
+            "transfer": 5297,
+            "encoded": 4997
+          },
+          {
+            "path": "/assets/studio-XOcD0QPa.js",
+            "transfer": 215452,
+            "encoded": 215152
+          },
+          {
+            "path": "/models/vehicle.glb",
+            "transfer": 6754316,
+            "encoded": 6754016
+          }
+        ],
+        "drawsThroughReady": 514
+      },
+      "orbit": {
+        "intervals": [
+          16.600000000000364,
+          16.800000000000182,
+          283.2999999999993,
+          283.3000000000002,
+          16.600000000000364,
+          300.09999999999945,
+          350,
+          333.2000000000007,
+          300.09999999999945,
+          299.90000000000055,
+          333.2999999999993,
+          300.10000000000036
+        ],
+        "draws": 1356,
+        "idle": 0,
+        "buffer": [
+          625,
+          468
+        ],
+        "allocated": {
+          "Buffer": {
+            "created": 333,
+            "deleted": 7
+          },
+          "Texture": {
+            "created": 11,
+            "deleted": 3
+          },
+          "Framebuffer": {
+            "created": 47,
+            "deleted": 7
+          },
+          "Renderbuffer": {
+            "created": 6,
+            "deleted": 6
+          },
+          "Program": {
+            "created": 12,
+            "deleted": 6
+          },
+          "VertexArray": {
+            "created": 226,
+            "deleted": 6
+          }
+        }
+      },
+      "afterLoss": {
+        "Buffer": {
+          "created": 333,
+          "deleted": 332
+        },
+        "Texture": {
+          "created": 11,
+          "deleted": 7
+        },
+        "Framebuffer": {
+          "created": 47,
+          "deleted": 44
+        },
+        "Renderbuffer": {
+          "created": 6,
+          "deleted": 6
+        },
+        "Program": {
+          "created": 12,
+          "deleted": 10
+        },
+        "VertexArray": {
+          "created": 226,
+          "deleted": 226
+        }
+      }
+    },
+    {
+      "trial": 3,
+      "name": "phone",
+      "load": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "states": {
+          "loading": 175.89999985694885,
+          "revealing": 940.5999999046326,
+          "ready": 2990.899999856949
+        },
+        "firstContentfulPaint": 196,
+        "requests": [
+          {
+            "path": "/",
+            "transfer": 727,
+            "encoded": 427
+          },
+          {
+            "path": "/assets/index-Boic9osT.js",
+            "transfer": 121992,
+            "encoded": 121692
+          },
+          {
+            "path": "/assets/index-DCkVaVPv.css",
+            "transfer": 5297,
+            "encoded": 4997
+          },
+          {
+            "path": "/assets/studio-XOcD0QPa.js",
+            "transfer": 215452,
+            "encoded": 215152
+          },
+          {
+            "path": "/models/vehicle.glb",
+            "transfer": 6754316,
+            "encoded": 6754016
+          }
+        ],
+        "drawsThroughReady": 627
+      },
+      "orbit": {
+        "intervals": [
+          16.59999999999991,
+          16.800000000000182,
+          183.30000000000018,
+          199.89999999999964,
+          16.699999999999818,
+          200.10000000000036,
+          249.89999999999964,
+          233.30000000000018,
+          216.69999999999982,
+          233.30000000000018,
+          216.69999999999982,
+          216.60000000000036
+        ],
+        "draws": 1356,
+        "idle": 0,
+        "buffer": [
+          296,
+          166
+        ],
+        "allocated": {
+          "Buffer": {
+            "created": 333,
+            "deleted": 7
+          },
+          "Texture": {
+            "created": 11,
+            "deleted": 3
+          },
+          "Framebuffer": {
+            "created": 47,
+            "deleted": 7
+          },
+          "Renderbuffer": {
+            "created": 6,
+            "deleted": 6
+          },
+          "Program": {
+            "created": 12,
+            "deleted": 6
+          },
+          "VertexArray": {
+            "created": 226,
+            "deleted": 6
+          }
+        }
+      },
+      "afterLoss": {
+        "Buffer": {
+          "created": 333,
+          "deleted": 332
+        },
+        "Texture": {
+          "created": 11,
+          "deleted": 7
+        },
+        "Framebuffer": {
+          "created": 47,
+          "deleted": 44
+        },
+        "Renderbuffer": {
+          "created": 6,
+          "deleted": 6
+        },
+        "Program": {
+          "created": 12,
+          "deleted": 10
+        },
+        "VertexArray": {
+          "created": 226,
+          "deleted": 226
+        }
+      }
+    }
+  ]
+}

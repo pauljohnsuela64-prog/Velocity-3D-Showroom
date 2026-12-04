@@ -79,9 +79,17 @@ test('loads the vehicle on demand and shows a fallback if the graphics context i
     extension.loseContext()
   })
   await expect(stage).toHaveAttribute('data-state', 'lost')
+  await expect(canvas).toHaveCount(0)
   await expect(page.getByLabel('Graphics quality')).toHaveCount(0)
   await expect(page.getByRole('button', { name: 'Inspect vehicle' })).toHaveCount(0)
   await expect(stage.getByRole('status')).toBeVisible()
+  const drawsAfterLoss = await page.evaluate(() => window.vehicleDraws)
+  await page.getByRole('radio', { name: 'Atlantic blue' }).check()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.evaluate(() => new Promise<void>(resolve => {
+    requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+  }))
+  expect(await page.evaluate(() => window.vehicleDraws)).toBe(drawsAfterLoss)
   expect(errors).toEqual([])
 })
 

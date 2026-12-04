@@ -2,7 +2,7 @@
 
 VELOCITY is a premium single-vehicle showroom for CarConcept. Follow the cinematic reveal and scroll story, inspect the bodywork, choose a paint and finish, and export a credited studio photograph.
 
-**Phase 11: Motion and visual polish.** CarConcept remains the sole showroom vehicle. The prior [collection research](docs/replacement-research.md) is archived.
+**Phase 12 · Optimization and testing.** CarConcept remains the sole showroom vehicle. The prior [collection research](docs/replacement-research.md) is archived.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 11 checklist](docs/testing.md#phase-11-manual-acceptance).
+Playwright starts a local preview of the production build. For manual acceptance, follow the [Phase 12 checklist](docs/testing.md#phase-12-manual-acceptance).
 
 | To understand | Read |
 | --- | --- |

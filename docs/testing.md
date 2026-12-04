@@ -118,3 +118,20 @@ Record the browser, device, viewport and pass or failure in the progress record.
 6. Throttle or block the GLB, then test context loss. Inspect the status, fallback lighting and credits. Restore the scene, leave it settled and verify drawing stops.
 
 Record device, browser, viewport and results in the progress record. To run a production preview in Git Bash, use `npm run build && npm run preview`.
+
+## Phase 12 manual acceptance
+
+Use the production build. In Git Bash run:
+
+```sh
+npm ci
+npm run lint && npm run typecheck && npm test && npm run build
+npm run test:e2e -- --workers=2
+npm run preview
+```
+
+1. On a named physical phone and desktop, record OS, browser, GPU if available, viewport and graphics preference. Load with a cold cache. Record transfer bytes, first visible vehicle and time to inspection. Capture the browser performance trace during a fixed orbit and after settling.
+2. Compare the overview, wheel, lamp and fallback against the Phase 11 gallery. Reverse the story, resize and interrupt the reveal. Check glass, paint, reflection placement and the hero endpoint.
+3. At 320 px and 200% zoom, use the keyboard to skip navigation, change paint, inspect, enter photography and exit. Verify visible focus, announced control names and status, and reduced-motion behavior. Repeat in Safari on iOS if available.
+4. Export a configured PNG, check the image and credits and confirm camera restoration. Switch quality and verify idle draws stop. With context lost, verify the still, credits and configurator remain usable.
+5. Record passes, failures and unavailable devices in the progress record. Physical GPU measurements and publication decisions require human confirmation.

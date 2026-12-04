@@ -86,7 +86,7 @@ export default function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main">Skip to content</a>
+      <a className="skip-link" href="#main" tabIndex={0}>Skip to content</a>
       <header className="site-header" id="top">
         <Container className="header-layout">
           <a className="wordmark" href="#top"><span aria-hidden="true" />VELOCITY</a>
