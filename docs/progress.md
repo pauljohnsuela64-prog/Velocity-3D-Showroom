@@ -15,7 +15,7 @@
 | 2026-12-03 | 10 · Single-vehicle showroom consolidation | Complete | PR #11 merged at 6e81bd9. CI run 47103017144 succeeded and the PR records eight passed manual acceptance checks. |
 | 2026-12-04 | 11 · Motion and visual polish | Complete | PR #12 merged at 0a3c161. CI run 47275315835 passed on the PR head and eight manual acceptance checks passed. |
 | 2026-12-04 | 12 · Optimization and testing | Complete | PR #13 merged at d7f18c3. All eight human acceptance checks passed. |
-| 2026-12-05 | 13 · Production release preparation | Awaiting human acceptance | Local candidate. Publication requires separate authorization. |
+| 2026-12-05 | 13 · Production release preparation | Complete | Local candidate. Publication requires separate authorization. |
 
 ## Phase 0 handoff
 
@@ -234,6 +234,21 @@ PR #13 merged at `d7f18c31fdab7172551bf357a250761ac58c2a33`. PR CI run 473482647
 
 On December 5, 2026, clean installation, lint, strict TypeScript, 14 unit tests, production build and 39 Playwright tests with two workers passed. Full and production-only npm audits reported zero known vulnerabilities. Five metadata build cases covered local, preview, valid production, missing production origin and malformed origin. The packaged model passed its SHA-256 integrity check. Vite retains its previously investigated studio chunk advisory.
 
-Independent code, visual, accessibility and configuration reviews found no blocking local issue. The release candidate is awaiting human acceptance. The hosted domain, effective CDN behavior, search and social crawlers, plan eligibility and production rollback target require the owner's release decision and live checks. [Review evidence](reviews/phase-13.md) · [Release notes and rollback](release.md) · [Acceptance checklist](testing.md#phase-13-manual-acceptance)
+Independent code, visual, accessibility and configuration reviews found no blocking local issue. The user subsequently confirmed eight local and ten live acceptance checks passed. The hosted domain, effective CDN behavior, search and social crawlers, plan eligibility and production rollback target require the owner's release decision and live checks. [Review evidence](reviews/phase-13.md) · [Release notes and rollback](release.md) · [Acceptance checklist](testing.md#phase-13-manual-acceptance)
 
 **Proposed learning note.** A hashed filename changes when its contents change, so browsers can cache it for a year. A stable address such as the model URL needs revalidation. Browser tests can prove the application works under a proposed header policy, while a request to the real host proves which policy visitors actually receive.
+## v1.0.0 release evidence
+
+Production deployment succeeded at https://velocity-3d-showroom.vercel.app/. The user reported all eight local and ten live manual acceptance checks passed. PR #14 merged at 9002d1125facfa06eb84a58f83ecc3c4e8767513. PR CI 47488407020 and post-merge CI 47488806652 passed.
+
+User-supplied live HTTP evidence confirmed HTTP 200 for the homepage, GLB, favicon, social preview and hashed JavaScript. Canonical and Open Graph URLs point to production. Social metadata declares 1200 × 630. HTML has no noindex directive. JavaScript uses immutable caching for 31,536,000 seconds. CDN cache hits and expected security headers were confirmed. CC BY 4.0 vehicle credits are public. A nonexistent path returned HTTP 404.
+
+The live GLB was 6,754,016 bytes with SHA-256 bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52.
+
+Independent social crawler testing was not performed. Physical GPU timings, device-specific measurements and hosting usage measurements were not supplied for this finalization. Historical software-rendered benchmarks retain their original scope. Production and rollback deployment IDs were not supplied.
+
+Proposed learning summary. Keep user-reported live acceptance, local automated verification and unavailable measurements explicit in a release record. A version-only manifest update should leave every dependency entry unchanged.
+
+Local v1.0.0 finalization verification passed on December 5, 2026. Lint, strict TypeScript, 14 unit tests, production build and 39 Playwright scenarios passed with two workers and the rerun exited with code 0. The build retains the existing studio chunk-size advisory. Dependency entries and application source/assets are unchanged. Final documentation awaits human acceptance.
+
+Shutdown investigation on December 5, 2026 traced the earlier stall to Windows process termination under restricted execution. No Playwright browser processes remained; the runner waited for its shell-owned Vite preview. Playwright uses taskkill for Windows teardown. Terminating that verified stale preview tree succeeded with process-management permission. The full suite rerun with that permission passed 39/39 in 2.0 minutes and exited 0. No application, test assertions, timeouts or configuration changes were needed. Result file: test-results/v1-shutdown-verified/.last-run.json (ignored local evidence).

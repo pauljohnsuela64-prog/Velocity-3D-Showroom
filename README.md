@@ -2,7 +2,9 @@
 
 VELOCITY is a premium single-vehicle showroom for CarConcept. Follow the cinematic reveal and scroll story, inspect the bodywork, choose a paint and finish, and export a credited studio photograph.
 
-**Phase 13 · Production release preparation.** CarConcept remains the sole showroom vehicle. The prior [collection research](docs/replacement-research.md) is archived.
+**VELOCITY v1.0.0 is live.** CarConcept remains the sole showroom vehicle. The prior [collection research](docs/replacement-research.md) is archived.
+
+[Open VELOCITY](https://velocity-3d-showroom.vercel.app/). Production deployment and all eight local and ten live acceptance checks passed. See the [release evidence and draft GitHub notes](docs/release.md).
 
 ## Run locally
 
