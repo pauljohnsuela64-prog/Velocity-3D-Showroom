@@ -55,3 +55,7 @@ The 2026-09-24 library agreement requires contributors to hold rights to the par
 
 CC0 reserves trademark and patent rights. Innerscene's description supports original authorship, but supplies no separate manufacturer endorsement or third-party release. The project therefore checks each actual file and its rendered bodywork, glass, wheel centers, tire sidewalls and lamps for identifiable brands or vehicle designs before integration. [CC0 legal code, sections 1–4](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) · [Candidate and visual decisions](replacement-research.md)
 The experimental Grand Touring derivative retains the CarConcept CC BY 4.0 grant. Independent review verified its embedded attribution, source and both modification notices. [Experiment credits](../experiments/grand-touring/CREDITS.txt) · [Showroom evidence](reviews/phase-10-grand-touring/README.md)
+
+## Phase 13 release artwork
+
+The social preview at `public/social-preview.png` is a 1200 × 630 composition of the licensed VELOCITY studio still, with the project wordmark and a visible creator, copyright, adaptation and CC BY 4.0 credit strip. Its PNG Description embeds the distributed source and modification notice. The project-authored SVG favicon uses the two champagne strokes from the existing VELOCITY wordmark. [Car Concept source, license and modification notice](../public/models/CREDITS.txt)

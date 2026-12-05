@@ -135,3 +135,30 @@ npm run preview
 3. At 320 px and 200% zoom, use the keyboard to skip navigation, change paint, inspect, enter photography and exit. Verify visible focus, announced control names and status, and reduced-motion behavior. Repeat in Safari on iOS if available.
 4. Export a configured PNG, check the image and credits and confirm camera restoration. Switch quality and verify idle draws stop. With context lost, verify the still, credits and configurator remain usable.
 5. Record passes, failures and unavailable devices in the progress record. Physical GPU measurements and publication decisions require human confirmation.
+
+## Phase 13 manual acceptance
+
+### Local release candidate
+
+1. In Git Bash run the following from the repository root. Use the local address printed by Vite. The production-hostname simulation uses a reserved test domain.
+
+   ```sh
+   npm ci
+   npm run lint && npm run typecheck && npm test
+   SITE_ORIGIN=https://showroom.example VERCEL_ENV=production npm run build
+   npm run test:e2e -- --workers=2
+   npm audit && npm audit --omit=dev
+   npm run preview
+   ```
+
+2. Inspect the generated HTML with JavaScript disabled or View Source. Check the title, description, canonical and Open Graph URL, sharing image dimensions, alternative text and favicon. Open the social image and inspect its credit line.
+3. Review the desktop and phone layouts. Follow the wheel and lamp chapters, interrupt the reveal, inspect and reset the vehicle, select paint and finish, change quality, then export a credited photograph. Verify keyboard skip, focus and reduced motion.
+4. Block the model request or lose the WebGL context. Check the fallback still and credits and confirm capture is unavailable. Verify the packaged GLB with `sha256sum dist/models/vehicle.glb` against the asset register.
+5. Review the hosting decision, intended production hostname and rollback target with the owner. Record local acceptance independently of authorization to publish.
+
+### After an authorized deployment
+
+1. Confirm the accepted deployment ID, commit and production domain in the dashboard. Check HTTPS, redirects, certificate validity and the production response for accidental preview protection or noindex.
+2. Inspect actual response headers with `curl -I "$SITE_ORIGIN/"` in Git Bash after setting the real origin. Repeat for an actual hashed JS URL from View Source, the model, credits, favicon, social preview and a missing path. Verify status, MIME type, cache policy, CSP and frame restrictions. Check revalidation on a second request.
+3. Open the public page on desktop and a phone. Inspect the browser console for policy violations, complete inspection and PNG export, check the credits, and repeat the fallback path. Check the real canonical and absolute image URL with a social preview inspector.
+4. Record results, hosting usage and the rollback target. If a blocker appears, follow the [rollback procedure](release.md#rollback-after-a-separately-authorized-launch).

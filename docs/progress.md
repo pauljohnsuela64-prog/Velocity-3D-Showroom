@@ -14,8 +14,8 @@
 | 2026-11-30 | 9 · Photography mode | Complete | PR #10 merged at `8eda76f`, CI run 46356906637 passed and the PR records eight passed manual checks. |
 | 2026-12-03 | 10 · Single-vehicle showroom consolidation | Complete | PR #11 merged at 6e81bd9. CI run 47103017144 succeeded and the PR records eight passed manual acceptance checks. |
 | 2026-12-04 | 11 · Motion and visual polish | Complete | PR #12 merged at 0a3c161. CI run 47275315835 passed on the PR head and eight manual acceptance checks passed. |
-| 2026-12-04 | 12 · Optimization and testing | Awaiting human acceptance | Automated verification and independent performance, code and visual review passed. |
-| — | 13 | Planned | See the [roadmap](roadmap.md) for each demonstration. |
+| 2026-12-04 | 12 · Optimization and testing | Complete | PR #13 merged at d7f18c3. All eight human acceptance checks passed. |
+| 2026-12-05 | 13 · Production release preparation | Awaiting human acceptance | Local candidate. Publication requires separate authorization. |
 
 ## Phase 0 handoff
 
@@ -226,4 +226,14 @@ The original lockfile contained cross-spawn 7.0.6, flagged for Windows command a
 
 Clean lockfile installation, lint, strict TypeScript, 14 unit tests and the production build passed. All 37 Chromium tests passed with two workers on the final skip-link build. Thirteen timing-sensitive scenarios also passed twice each with two workers on the renderer change before the final keyboard correction. The [independent browser review](reviews/phase-12/compatibility.md) identified and verified a WebKit keyboard fix, then passed production smoke checks in Chromium, Chrome, Edge, Firefox and WebKit on Windows.
 
-Phase 12 awaits [manual acceptance](testing.md#phase-12-manual-acceptance). Physical GPU and iOS Safari measurements, assistive-technology checks with a screen reader, and human visual sign-off remain open. The available traces cover a local production preview and software-rendered Chromium. Phase 13 requires separate authorization.
+The user confirmed all eight Phase 12 manual acceptance checks passed and reported no additional limitations. The performance record retains its original test conditions.
+
+## Phase 13 local release preparation
+
+PR #13 merged at `d7f18c31fdab7172551bf357a250761ac58c2a33`. PR CI run 47348264795 succeeded at its head and post-merge run 47349136609 succeeded at the merge. Clean main was synchronized before creating the local release branch.
+
+On December 5, 2026, clean installation, lint, strict TypeScript, 14 unit tests, production build and 39 Playwright tests with two workers passed. Full and production-only npm audits reported zero known vulnerabilities. Five metadata build cases covered local, preview, valid production, missing production origin and malformed origin. The packaged model passed its SHA-256 integrity check. Vite retains its previously investigated studio chunk advisory.
+
+Independent code, visual, accessibility and configuration reviews found no blocking local issue. The release candidate is awaiting human acceptance. The hosted domain, effective CDN behavior, search and social crawlers, plan eligibility and production rollback target require the owner's release decision and live checks. [Review evidence](reviews/phase-13.md) · [Release notes and rollback](release.md) · [Acceptance checklist](testing.md#phase-13-manual-acceptance)
+
+**Proposed learning note.** A hashed filename changes when its contents change, so browsers can cache it for a year. A stable address such as the model URL needs revalidation. Browser tests can prove the application works under a proposed header policy, while a request to the real host proves which policy visitors actually receive.
