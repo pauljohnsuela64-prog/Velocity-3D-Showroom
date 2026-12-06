@@ -10,3 +10,4 @@ emblem, unused vertex attributes and paint variants. Retuned solid materials,
 glass and lighting response. Reoriented and scaled the vehicle for the studio.
 The derivative vehicle and stills showing it retain this credit and license
 notice. Khronos and 3D Commerce marks carry separate trademark terms.
+Additional VELOCITY adaptation: retained the center driver, moved the mirrored passenger pair aft, and removed the rear-center seat for a three-seat cabin.
