@@ -15,7 +15,7 @@
 | 2026-12-03 | 10 · Single-vehicle showroom consolidation | Complete | PR #11 merged at 6e81bd9. CI run 47103017144 succeeded and the PR records eight passed manual acceptance checks. |
 | 2026-12-04 | 11 · Motion and visual polish | Complete | PR #12 merged at 0a3c161. CI run 47275315835 passed on the PR head and eight manual acceptance checks passed. |
 | 2026-12-04 | 12 · Optimization and testing | Complete | PR #13 merged at d7f18c3. All eight human acceptance checks passed. |
-| 2026-12-05 | 13 · Production release preparation | Complete | Local candidate. Publication requires separate authorization. |
+| 2026-12-06 | 13 · Production release | Complete | Published v1.0.0. All three acceptance gates passed. |
 
 ## Phase 0 handoff
 
@@ -170,7 +170,7 @@ Final lint, strict TypeScript, all 14 unit tests, production build, all 35 Playw
 
 PR #10 merged at 8eda76f, CI run 46356906637 succeeded, and the PR records eight passed manual checks for Phase 9. Clean main matched the fetched merge before the collection branch was created.
 
-Touring adapts the generic four-door sedan in Kenney Car Kit 3.1. Its CC0 terms cover modification, redistribution, commercial display and image export. Review of the source and derivative found no manufacturer logos or branded lettering. The application uses a voluntary text credit and the selected model's own PNG notice. The [asset record](asset-licenses.md#phase-10-touring-clearance-2026-11-30) includes the publisher license, dated evidence and shipped GLB hash.
+Touring adapts the generic four-door sedan in Kenney Car Kit 3.1. Its CC0 terms cover modification, redistribution, commercial display and image export. Review of the source and derivative found no manufacturer logos or branded lettering. The application uses a voluntary text credit and the selected model's own PNG notice. The [asset record](asset-licenses.md#archived-phase-10-touring-clearance-2026-11-30) includes the publisher license, dated evidence and shipped GLB hash.
 
 | Asset | CarConcept | Touring |
 | --- | ---: | ---: |
@@ -245,14 +245,29 @@ User-supplied live HTTP evidence confirmed HTTP 200 for the homepage, GLB, favic
 
 The live GLB was 6,754,016 bytes with SHA-256 bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52.
 
-Independent social crawler testing was not performed. Physical GPU timings, device-specific measurements and hosting usage measurements were not supplied for this finalization. Historical software-rendered benchmarks retain their original scope. Production and rollback deployment IDs were not supplied.
+Independent social crawler testing was not performed. Physical GPU timings, device-specific measurements and hosting usage measurements were not supplied for this finalization. Historical software-rendered benchmarks retain their original scope. The December 6 release record below identifies both deployments.
 
 Proposed learning summary. Keep user-reported live acceptance, local automated verification and unavailable measurements explicit in a release record. A version-only manifest update should leave every dependency entry unchanged.
 
-Local v1.0.0 finalization verification passed on December 5, 2026. Lint, strict TypeScript, 14 unit tests, production build and 39 Playwright scenarios passed with two workers and the rerun exited with code 0. The build retains the existing studio chunk-size advisory. Dependency entries and application source/assets are unchanged. Final documentation awaits human acceptance.
+Local v1.0.0 finalization verification passed on December 5, 2026. Lint, strict TypeScript, 14 unit tests, production build and 39 Playwright scenarios passed with two workers and the rerun exited with code 0. The build retains the existing studio chunk-size advisory. Dependency entries and application source/assets are unchanged. This entry records the December 5 local checks.
 
 Shutdown investigation on December 5, 2026 traced the earlier stall to Windows process termination under restricted execution. No Playwright browser processes remained; the runner waited for its shell-owned Vite preview. Playwright uses taskkill for Windows teardown. Terminating that verified stale preview tree succeeded with process-management permission. The full suite rerun with that permission passed 39/39 in 2.0 minutes and exited 0. No application, test assertions, timeouts or configuration changes were needed. Result file: test-results/v1-shutdown-verified/.last-run.json (ignored local evidence).
 
-## CarConcept seating correction awaiting acceptance
+## CarConcept seating correction
 
-Compared the released model with the licensed source, retained the center driver and staggered the mirrored passengers. Updated credits, fallback and social artwork. Independent visual review passed for the final four-angle comparison. Non-seat geometry buffers, material definitions and scene node transforms matched the release. Lint, strict TypeScript, 14 unit tests, the production build and 39 Playwright scenarios with two workers passed. Playwright exited 0. Review the [comparison gallery](reviews/seats/README.md) for human acceptance.
+Compared the released model with the licensed source, retained the center driver and staggered the mirrored passengers. Updated credits, fallback and social artwork. Independent visual review passed for the final four-angle comparison. Non-seat geometry buffers, material definitions and scene node transforms matched the release. Lint, strict TypeScript, 14 unit tests, the production build and 39 Playwright scenarios with two workers passed. Playwright exited 0. Review the [comparison gallery](reviews/seats/README.md) for the accepted seating layout.
+
+## Phase 13 closeout
+
+VELOCITY v1.0.0 was published December 6, 2026, at 11:40:11 PM PHT from commit `7296b9e6519ee6c983d115e631e38c02b09a5bc8`. [Published release](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/releases/tag/v1.0.0) · [Live showroom](https://velocity-3d-showroom.vercel.app/)
+
+[PR #16](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/pull/16) merged. [PR CI 47644066147](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/actions/runs/47644066147) passed. [Post-merge CI 47646569615](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/actions/runs/47646569615) initially failed the zero-idle-draw benchmark and passed on rerun. The cause of the initial failure remains unconfirmed.
+
+The supplied final verification records 14 unit tests and 39 Playwright tests passed, local seating acceptance 8/8, production candidate acceptance 10/10 and final live acceptance 10/10. All three public asset checksums matched the candidate.
+
+| Deployment | Vercel ID |
+| --- | --- |
+| Production | `dpl_DbaVzt7emYFdeqmsL54hREqRzNhY` |
+| Previous rollback deployment | `dpl_J28RMKvqdLiA9UfDD6qhYWZt7ATM` |
+
+All 14 roadmap phases (0?13) are complete.

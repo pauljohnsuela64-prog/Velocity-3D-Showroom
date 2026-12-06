@@ -1,8 +1,21 @@
 # VELOCITY v1.0.0
 
+## Published release
+
+VELOCITY v1.0.0 was published December 6, 2026, at 11:40:11 PM PHT from commit `7296b9e6519ee6c983d115e631e38c02b09a5bc8`. [Published release](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/releases/tag/v1.0.0) · [Live showroom](https://velocity-3d-showroom.vercel.app/)
+
+[PR #16](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/pull/16) merged. [PR CI 47644066147](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/actions/runs/47644066147) passed. [Post-merge CI 47646569615](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/actions/runs/47646569615) initially failed the zero-idle-draw benchmark and passed on rerun. The cause of the initial failure remains unconfirmed.
+
+The supplied final verification records 14 unit tests and 39 Playwright tests passed, local seating acceptance 8/8, production candidate acceptance 10/10 and final live acceptance 10/10. All three public asset checksums matched the candidate.
+
+| Deployment | Vercel ID |
+| --- | --- |
+| Production | `dpl_DbaVzt7emYFdeqmsL54hREqRzNhY` |
+| Previous rollback deployment | `dpl_J28RMKvqdLiA9UfDD6qhYWZt7ATM` |
+
 ## Release notes
 
-VELOCITY presents one licensed CarConcept in a static, browser-rendered showroom. The release packages the approved cinematic reveal, scroll chapters, inspection controls, exterior configuration, adaptive graphics, credited PNG photography and WebGL fallback. Phase 13 adds search and sharing metadata, a branded icon, a credited social preview and static hosting rules. The accepted model is 6,754,016 bytes with SHA-256 `bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52`. [Asset register](asset-licenses.md)
+VELOCITY presents one licensed CarConcept in a static, browser-rendered showroom. The release packages the approved cinematic reveal, scroll chapters, inspection controls, exterior configuration, adaptive graphics, credited PNG photography and WebGL fallback. Phase 13 adds search and sharing metadata, a branded icon, a credited social preview and static hosting rules. The pre-seating model was 6,754,016 bytes with SHA-256 `bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52`. [Asset register](asset-licenses.md)
 
 ## Hosting decision
 
@@ -37,11 +50,11 @@ Production deployment succeeded at https://velocity-3d-showroom.vercel.app/. The
 
 User-supplied live HTTP evidence confirmed HTTP 200 for the homepage, GLB, favicon, social preview and hashed JavaScript. Canonical and Open Graph URLs point to production. Social metadata declares 1200 × 630. HTML has no noindex directive. JavaScript uses immutable caching for 31,536,000 seconds. CDN cache hits and expected security headers were confirmed. CC BY 4.0 vehicle credits are public. A nonexistent path returned HTTP 404.
 
-The live GLB was 6,754,016 bytes with SHA-256 bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52.
+At the earlier PR #14 verification, the live GLB was 6,754,016 bytes with SHA-256 bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52.
 
-Independent social crawler testing was not performed. Physical GPU timings, device-specific measurements and hosting usage measurements were not supplied for this finalization. Historical software-rendered benchmarks retain their original scope. Production and rollback deployment IDs were not supplied.
+Independent social crawler testing was not performed. Physical GPU timings, device-specific measurements and hosting usage measurements were not supplied for this finalization. Historical software-rendered benchmarks retain their original scope. The published release record above identifies both deployments.
 
-## Draft GitHub release notes
+## GitHub release notes
 
 ### VELOCITY v1.0.0
 
@@ -57,10 +70,10 @@ Explore the [live showroom](https://velocity-3d-showroom.vercel.app/).
 
 All eight local and ten live manual acceptance checks passed. PR #14 and both CI checks passed. The accepted CarConcept retains its approved checksum and public CC BY 4.0 attribution. Independent social crawler testing and physical-device performance measurements are outside the supplied verification evidence.
 
-These notes await human acceptance and separate publication authorization.
+[Published v1.0.0 release](https://github.com/pauljohnsuela64-prog/Velocity-3D-Showroom/releases/tag/v1.0.0)
 
 Local finalization checks passed on December 5, 2026. Lint, strict TypeScript, 14 unit tests, production build and all 39 Playwright regression scenarios passed with two workers and the rerun exited with code 0. The existing studio bundle-size advisory remains. Version fields alone changed in the package manifests. These checks exercised a local production build.
 
 Shutdown investigation on December 5, 2026 traced the earlier stall to Windows process termination under restricted execution. No Playwright browser processes remained; the runner waited for its shell-owned Vite preview. Playwright uses taskkill for Windows teardown. Terminating that verified stale preview tree succeeded with process-management permission. The full suite rerun with that permission passed 39/39 in 2.0 minutes and exited 0. No application, test assertions, timeouts or configuration changes were needed. Result file: test-results/v1-shutdown-verified/.last-run.json (ignored local evidence).
 
-The local seating correction awaits human acceptance. Its checksum and comparison renders are in the [asset register](asset-licenses.md#local-seating-correction-for-acceptance). The v1.0.0 live checks above describe the published asset.
+The final production asset sizes and SHA-256 values appear in the [asset register](asset-licenses.md#published-seating-correction).

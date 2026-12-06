@@ -19,7 +19,7 @@ The 34,288-byte Phase 11 fallback (1103 × 826) at `public/models/vehicle.webp` 
 
 The upstream GLB was 11,778,688 bytes, SHA-256 `c272098089d78c5cd9fd9f24ff50ee8acf8d932c55f2d55fc10adb6c8998966b`. Its license plate and texture artwork include separately controlled marks. The adaptation removes all source images and the plate and steering emblem geometry. The fictional concept has no claimed relationship to a vehicle manufacturer. The source credits Khronos and 3D Commerce marks separately. [Publisher model history](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept) and [trademark notice](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/main/LICENSES/LicenseRef-LegalMark-Khronos.txt).
 
-The v1.0.0 release GLB was 6,754,016 bytes (6.75 MB), SHA-256 `bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52`. It contains 95 meshes, 213,195 instanced triangles in the scene and 22 materials. It uses standard metallic-roughness materials, alpha-blended glass and clearcoat. Geometry preserves the upstream positions and normals. Removing the textures eliminates baked occlusion, tire tread and paint microflake detail. No image downloads or geometry decoders are required. The packaged root transform puts the front along +X, uses +Y for height and scales the car to 4.5 m in length. [Dated publisher evidence](licenses/CarConcept-2026-11-27.json)
+The pre-seating PR #14 GLB was 6,754,016 bytes (6.75 MB), SHA-256 `bc8a59f3a0d5e88239021a7afe6570569c01e7f25207b2954960d63bd8df1a52`. It contains 95 meshes, 213,195 instanced triangles in the scene and 22 materials. It uses standard metallic-roughness materials, alpha-blended glass and clearcoat. Geometry preserves the upstream positions and normals. Removing the textures eliminates baked occlusion, tire tread and paint microflake detail. No image downloads or geometry decoders are required. The packaged root transform puts the front along +X, uses +Y for height and scales the car to 4.5 m in length. [Dated publisher evidence](licenses/CarConcept-2026-11-27.json)
 
 ## Photography exports
 
@@ -60,8 +60,10 @@ The experimental Grand Touring derivative retains the CarConcept CC BY 4.0 grant
 
 The social preview at `public/social-preview.png` is a 1200 × 630 composition of the licensed VELOCITY studio still, with the project wordmark and a visible creator, copyright, adaptation and CC BY 4.0 credit strip. Its PNG Description embeds the distributed source and modification notice. The project-authored SVG favicon uses the two champagne strokes from the existing VELOCITY wordmark. [Car Concept source, license and modification notice](../public/models/CREDITS.txt)
 
-## Local seating correction for acceptance
+## Published seating correction
 
-The local GLB retains the CarConcept CC BY 4.0 source and credits. It contains the center driver and two mirrored passenger seats. Its size is 6,754,148 bytes and SHA-256 is `e82319951e7ccf0c846e648f2fdebd2bb9592460306b9c109275cc656a94fd64`. Both the GLB metadata and distributed notice describe the cabin adaptation. The refreshed 1103 × 826 fallback and 1200 × 630 social card show this revision. The card includes the updated credit notice. [Before and after renders](reviews/seats/README.md)
+The published GLB retains the CarConcept CC BY 4.0 source and credits. It contains the center driver and two mirrored passenger seats. Its size is 6,754,148 bytes and SHA-256 is `e82319951e7ccf0c846e648f2fdebd2bb9592460306b9c109275cc656a94fd64`. Both the GLB metadata and distributed notice describe the cabin adaptation. The refreshed 1103 × 826 fallback and 1200 × 630 social card show this revision. The card includes the updated credit notice. [Before and after renders](reviews/seats/README.md)
 
 The refreshed fallback is 39,402 bytes with SHA-256 98ed5b2df0ea90a21992758a3573a137d93ec7c699d2bc79a85a39762dcb3301. The social card is 256,805 bytes with SHA-256 f5bc5b3dd8adca4862b28ed7a23ddff45f31d02579e4582e6d75351eec29cb87.
+
+All three SHA-256 values above matched the final public verification for the [published release](release.md#published-release).
